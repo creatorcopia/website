@@ -19,4 +19,10 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 A flame inside an open ring lights an identical flame outside it. Sharing takes nothing from the first flame, and the ring never closes.
 
+## License
+
+The website code (`index.html`) is under the GNU Affero General Public License v3.0. See `LICENSE`.
+
+The AGPL does not cover the pictures in `img/`, including The Dawn of Time artwork, or the logo. Their licenses have not been chosen yet and will be listed here. The fonts keep their own SIL Open Font License.
+
 Supported by Subversivetek Inc., a North Carolina nonprofit corporation.
