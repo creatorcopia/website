@@ -9,7 +9,9 @@ This is an early preview of the website. Apart from The Dawn of Time, the works 
 Creatorcopia is non-commercial. Nothing on it is for sale.
 
 - Everything is free to take. No prices, no paywalls and no paid upgrades, from anyone.
-- Software and games come with their code, under a recognized open source license. Closed versions don't belong here.
+- Software and games come with their code under the AGPL, or the MPL when the AGPL can't work with what they are built on, such as Unreal Engine.
+- Films, music, art and writing use CC BY-SA. Hardware uses CERN-OHL-S.
+- Anyone can take a work and use it anywhere. If they share or sell their version, the work they took from here has to stay open, with their changes to it.
 - People share only what they made, or what is openly licensed.
 
 ## Run it
