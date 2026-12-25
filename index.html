@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#library">Library</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. The works and creators shown are samples, and sign-in and downloads are not connected yet.</p>
+<main><p class="soon">Early preview. Apart from The Dawn of Time, the works and creators shown are samples, and sign-in and downloads are not connected yet.</p>
 <!-- ============ HOME ============ -->
 <section data-view="home">
 <style>
@@ -69,7 +69,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 .note{color:var(--soft);font-size:15px;margin-top:26px}
 </style>
 <div class="band"><div class="wrap reelhead"><div><h2>Made by people, open to people</h2><p class="lead">No account needed to take a copy. No tiers and no paywall.</p></div><div class="arrows"><button id="rl" aria-label="Previous works"><svg width="20" height="20" viewBox="0 0 20 20" style="margin:auto;display:block"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="rr" aria-label="More works"><svg width="20" height="20" viewBox="0 0 20 20" style="margin:auto;display:block"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
-<div class="reel" id="reel" tabindex="0" aria-label="Featured works"></div><div class="wrap"><p class="note">Sample works, rendered for this template.</p></div></div>
+<div class="reel" id="reel" tabindex="0" aria-label="Featured works"></div><div class="wrap"><p class="note">Sample works, apart from The Dawn of Time.</p></div></div>
 
 <style>
 .net{position:relative;background:var(--deeper);overflow:hidden}.net canvas{display:block;width:100%;height:clamp(560px,58vw,780px);cursor:pointer;touch-action:pan-y}
@@ -116,7 +116,7 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 <!-- ============ WORK ============ -->
 <section data-view="work" hidden>
 <style>
-.cine{height:clamp(560px,56vw,820px)}.cine .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;padding-bottom:38px}.cine .wrap>div:first-child{flex:1 1 420px}
+.cine{height:clamp(560px,56vw,820px)}@media(max-width:820px){.cine img.wide{object-fit:contain;object-position:50% 58px;background:#081418}}.cine .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;padding-bottom:38px}.cine .wrap>div:first-child{flex:1 1 420px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}.facts dt{color:var(--soft);font-size:15px}.facts dd{font-weight:600;font-size:18px}
 .tree{display:grid;grid-template-columns:1fr 90px 1.200fr 90px 1fr;align-items:center;margin-top:44px}.tree h3{color:var(--soft);font-size:17px;margin-bottom:14px;letter-spacing:-.01em}.tree .card+.card{margin-top:22px}.tree .card b{font-size:18px;margin-top:10px}.tree .me figure{outline:2px solid var(--glow);outline-offset:8px;border-radius:8px}.tree .me b{font-size:28px;margin-top:26px}.beam{height:2px;background:linear-gradient(90deg,#4b7b8b,var(--glow))}.beam:nth-of-type(4){background:linear-gradient(90deg,var(--glow),#4b7b8b)}
 .say{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);margin-top:36px}.say blockquote{margin:0;font:400 26px/1.35 var(--display);letter-spacing:-.025em}.say blockquote+p{color:var(--soft);margin:12px 0 28px;font-size:15px}textarea{min-height:120px;resize:vertical;margin:10px 0 12px;display:block}
@@ -163,6 +163,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* ---- sample content: replace with your own ---- */
 const kinds=['Software','Game','Film','Music','Hardware','Art','Writing'];
 const works=[
+{id:'dawn',t:'The Dawn of Time',k:'Game',by:'Joseph Sack',d:'You start as a caveman, live and die, and wake up in a later age with some of your memories. Now in development.',from:[],to:[],real:1,wide:'img/dawn-wide.jpg'},
 {id:'city',t:'Hollow City',k:'Game',by:'Mara Okafor',d:'A city that remembers every player. Each lit window is a room somebody built and left open.',from:['pins','mesh'],to:['planet']},
 {id:'turbine',t:'Kestrel Turbine',k:'Hardware',by:'Sol Rivera',d:'A small wind turbine you can print, repair and improve, with every drawing included.',from:['shelf'],to:['dunes']},
 {id:'planet',t:'First Light',k:'Film',by:'June Park',d:'A short film about the last repair crew in orbit, released with every scene file.',from:['city'],to:[]},
@@ -203,10 +204,10 @@ const lib=()=>{const q=$('q').value.trim().toLowerCase(),l=order.map(get).filter
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;lib()}};$('q').oninput=lib;$('shuf').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}lib()};
 const said={city:[['I left a room open for a stranger and found one left open for me.','Sample response']]};
 const says=()=>$('said').innerHTML=(said[cur]||[]).map(([a,b])=>`<blockquote>${esc(a)}</blockquote><p>${esc(b)}</p>`).join('')||'<p class="lead" style="margin:0">Nobody has written about this one yet.</p>';
-const work=id=>{const w=get(id)||works[0];cur=w.id;$('cine').innerHTML=`<img src="${src(w)}" alt=""><div class="wrap"><div><h2>${esc(w.t)}</h2><p class="lead">${esc(w.d)}</p></div><div class="acts"><button class="btn" data-a="dl">Take a copy</button><button class="btn alt" data-a="mk">Build on this</button></div></div>`;
-$('facts').innerHTML=[['Made by',w.by],['Kind',w.k],['License',lic(w.k)],['Hosted by','People who keep a copy']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+const work=id=>{const w=get(id)||works[0];cur=w.id;$('cine').innerHTML=`<img src="${w.wide||src(w)}" alt=""${w.wide?' class="wide"':''}><div class="wrap"><div><h2>${esc(w.t)}</h2><p class="lead">${esc(w.d)}</p></div><div class="acts"><button class="btn" data-a="dl">Take a copy</button><button class="btn alt" data-a="mk">Build on this</button></div></div>`;
+$('facts').innerHTML=[['Made by',w.by],['Kind',w.k],['License',w.real?'Not chosen yet':lic(w.k)],w.real?['Status','In development']:['Hosted by','People who keep a copy']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
 const l=(a,e)=>a.map(get).filter(Boolean).map(card).join('')||`<p style="color:var(--soft)">${e}</p>`;$('tree').innerHTML=`<div><h3>Came from</h3>${l(w.from,'Started from scratch')}</div><i class="beam"></i><div class="me card"><figure><img src="${src(w)}" alt=""></figure><b>${esc(w.t)}</b><span>Credit runs back to the source and forward to everything built on it.</span></div><i class="beam"></i><div><h3>Became</h3>${l(w.to,'Nothing yet. Yours could be first.')}</div>`;says()};
-$('cine').onclick=e=>{const a=e.target.dataset.a;if(a==='dl')toast('Sample item. Connect your file sharing here.');if(a==='mk'){$('mfrom').value=cur;pv();location.hash='contribute'}};
+$('cine').onclick=e=>{const a=e.target.dataset.a;if(a==='dl')toast(get(cur).real?'No download yet. This one is still in development.':'Sample item. Connect your file sharing here.');if(a==='mk'){$('mfrom').value=cur;pv();location.hash='contribute'}};
 $('sayf').onsubmit=e=>{e.preventDefault();const v=$('sayt').value.trim();if(!v)return;(said[cur]??=[]).push([v,'You, just now']);$('sayt').value='';says()};
 /* contribute */
 const cov=['hero','mesh','planet','dunes'];let pc=0,own='';

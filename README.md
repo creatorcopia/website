@@ -2,7 +2,7 @@
 
 An open commons for software, games, film, music, machines and ideas. Take a copy, make something new, pass it on.
 
-This is an early preview of the website. The works and creators shown are samples. Sign-in, downloads, saving and export are not connected yet.
+This is an early preview of the website. Apart from The Dawn of Time, the works and creators shown are samples. Sign-in, downloads, saving and export are not connected yet.
 
 ## Run it
 
