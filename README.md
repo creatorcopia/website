@@ -4,6 +4,14 @@ An open commons for software, games, film, music, machines and ideas. Take a cop
 
 This is an early preview of the website. Apart from The Dawn of Time, the works and creators shown are samples. Sign-in, downloads, saving, export and peer-to-peer sharing are not connected yet.
 
+## What belongs in the library
+
+Creatorcopia is non-commercial. Nothing on it is for sale.
+
+- Everything is free to take. No prices, no paywalls and no paid upgrades, from anyone.
+- Software and games come with their code, under a recognized open source license. Closed versions don't belong here.
+- People share only what they made, or what is openly licensed.
+
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install or build.
