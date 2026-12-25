@@ -120,11 +120,12 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 <style>
 .cine{height:clamp(560px,56vw,820px)}@media(max-width:820px){.cine img.wide{object-fit:contain;object-position:50% 58px;background:#081418}}.cine .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;padding-bottom:38px}.cine .wrap>div:first-child{flex:1 1 420px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}.facts dt{color:var(--soft);font-size:15px}.facts dd{font-weight:600;font-size:18px}
+#vid:not(:empty){padding-top:clamp(56px,6vw,92px)}#vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#081418;margin:28px 0 16px}#vid p{color:var(--soft)}
 .tree{display:grid;grid-template-columns:1fr 90px 1.200fr 90px 1fr;align-items:center;margin-top:44px}.tree h3{color:var(--soft);font-size:17px;margin-bottom:14px;letter-spacing:-.01em}.tree .card+.card{margin-top:22px}.tree .card b{font-size:18px;margin-top:10px}.tree .me figure{outline:2px solid var(--glow);outline-offset:8px;border-radius:8px}.tree .me b{font-size:28px;margin-top:26px}.beam{height:2px;background:linear-gradient(90deg,#4b7b8b,var(--glow))}.beam:nth-of-type(4){background:linear-gradient(90deg,var(--glow),#4b7b8b)}
 .say{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);margin-top:36px}.say blockquote{margin:0;font:400 26px/1.35 var(--display);letter-spacing:-.025em}.say blockquote+p{color:var(--soft);margin:12px 0 28px;font-size:15px}textarea{min-height:120px;resize:vertical;margin:10px 0 12px;display:block}
 @media(max-width:820px){.facts{grid-template-columns:1fr 1fr}.say{grid-template-columns:1fr}.tree{grid-template-columns:1fr}.beam{width:2px;height:54px;margin:22px auto;background:var(--glow)!important}}
 </style>
-<div class="bann cine" id="cine"></div><div class="wrap"><dl class="facts" id="facts"></dl></div>
+<div class="bann cine" id="cine"></div><div class="wrap"><dl class="facts" id="facts"></dl><div id="vid"></div></div>
 <div class="band"><div class="wrap"><h2>Where it came from, and where it went</h2><div class="tree" id="tree"></div></div></div>
 <div class="wrap" style="padding-bottom:clamp(64px,8vw,120px)"><h2>In people's own words</h2><div class="say"><div id="said"></div><form id="sayf"><label for="sayt"><b>What did this do for you?</b></label><textarea id="sayt" placeholder="No stars and no likes. Just say it."></textarea><button class="btn">Post response</button></form></div></div>
 </section>
@@ -165,7 +166,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 /* ---- sample content: replace with your own ---- */
 const kinds=['Software','Game','Film','Music','Hardware','Art','Writing'];
 const works=[
-{id:'dawn',t:'The Dawn of Time',k:'Game',by:'Joseph Sack',d:'You start as a caveman, live and die, and wake up in a later age with some of your memories. Now in development.',from:[],to:[],real:1,wide:'img/dawn-wide.jpg'},
+{id:'dawn',t:'The Dawn of Time',k:'Game',by:'Joseph Sack',d:'You start as a caveman, live and die, and wake up in a later age with some of your memories. Now in development.',from:[],to:[],real:1,wide:'img/dawn-wide.jpg',yt:'kT6Hhn10rYk'},
 {id:'city',t:'Hollow City',k:'Game',by:'Mara Okafor',d:'A city that remembers every player. Each lit window is a room somebody built and left open.',from:['pins','mesh'],to:['planet']},
 {id:'turbine',t:'Kestrel Turbine',k:'Hardware',by:'Sol Rivera',d:'A small wind turbine you can print, repair and improve, with every drawing included.',from:['shelf'],to:['dunes']},
 {id:'planet',t:'First Light',k:'Film',by:'June Park',d:'A short film about the last repair crew in orbit, released with every scene file.',from:['city'],to:[]},
@@ -208,6 +209,7 @@ const said={city:[['I left a room open for a stranger and found one left open fo
 const says=()=>$('said').innerHTML=(said[cur]||[]).map(([a,b])=>`<blockquote>${esc(a)}</blockquote><p>${esc(b)}</p>`).join('')||'<p class="lead" style="margin:0">Nobody has written about this one yet.</p>';
 const work=id=>{const w=get(id)||works[0];cur=w.id;$('cine').innerHTML=`<img src="${w.wide||src(w)}" alt=""${w.wide?' class="wide"':''}><div class="wrap"><div><h2>${esc(w.t)}</h2><p class="lead">${esc(w.d)}</p></div><div class="acts"><button class="btn" data-a="dl">Take a copy</button><button class="btn alt" data-a="mk">Build on this</button></div></div>`;
 $('facts').innerHTML=[['Made by',w.by],['Kind',w.k],['License',w.real?'Not chosen yet':lic(w.k)],w.real?['Status','In development']:['Hosted by','People who keep a copy']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('vid').innerHTML=w.yt?`<h2>Early gameplay in the forest</h2><iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?rel=0" title="${esc(w.t)}: early gameplay video" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>A work in progress, two minutes long. Gameplay and visuals may change. The video plays from YouTube.</p>`:'';
 const l=(a,e)=>a.map(get).filter(Boolean).map(card).join('')||`<p style="color:var(--soft)">${e}</p>`;$('tree').innerHTML=`<div><h3>Came from</h3>${l(w.from,'Started from scratch')}</div><i class="beam"></i><div class="me card"><figure><img src="${src(w)}" alt=""></figure><b>${esc(w.t)}</b><span>Credit runs back to the source and forward to everything built on it.</span></div><i class="beam"></i><div><h3>Became</h3>${l(w.to,'Nothing yet. Yours could be first.')}</div>`;says()};
 $('cine').onclick=e=>{const a=e.target.dataset.a;if(a==='dl')toast(get(cur).real?'No download yet. This one is still in development.':'Sample item. Connect your file sharing here.');if(a==='mk'){$('mfrom').value=cur;pv();location.hash='contribute'}};
 $('sayf').onsubmit=e=>{e.preventDefault();const v=$('sayt').value.trim();if(!v)return;(said[cur]??=[]).push([v,'You, just now']);$('sayt').value='';says()};
@@ -222,7 +224,7 @@ $('mk').onsubmit=e=>{e.preventDefault();if(!$('mok').checked){$('mmsg').textCont
 $('mine').innerHTML=['city','pins','planet'].map(get).map(card).join('');$('exp').onclick=()=>{const l=[['p1','identity'],['p2','work'],['p3','audience']].filter(([i])=>$(i).checked).map(x=>x[1]);$('expm').textContent=l.length?`Ready to pack: ${l.join(', ')}. Connect your export service here.`:'Pick at least one thing to take.'};
 /* pages */
 const bar=()=>$('top').classList.toggle('clear',scrollY<60);addEventListener('scroll',bar,{passive:true});
-const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('work')?'work':h==='lineage'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else scrollTo(0,0);bar()};
+const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('work')?'work':h==='lineage'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else scrollTo(0,0);bar()};
 addEventListener('hashchange',go);lib();pv();go();lw=innerWidth;
 }
 </script>
