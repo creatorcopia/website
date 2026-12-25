@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#library">Library</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. Apart from The Dawn of Time, the works and creators shown are samples, and sign-in and downloads are not connected yet.</p>
+<main><p class="soon">Early preview. Apart from The Dawn of Time, the works and creators shown are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
 <!-- ============ HOME ============ -->
 <section data-view="home">
 <style>
@@ -74,9 +74,11 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <style>
 .net{position:relative;background:var(--deeper);overflow:hidden}.net canvas{display:block;width:100%;height:clamp(560px,58vw,780px);cursor:pointer;touch-action:pan-y}
 .net .wrap{position:absolute;inset:0 0 auto;padding-top:clamp(56px,6vw,92px);pointer-events:none}.net h2{max-width:12em}.net .lead{max-width:38ch}
-@media(max-width:820px){.net canvas{height:760px}}
+.next{width:min(1216px,calc(100% - 2*clamp(18px,4vw,52px)));margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(28px,5vw,80px);border-top:1px solid var(--line);padding:44px 0 clamp(56px,6vw,92px)}.next h3{font-size:clamp(26px,2.600vw,36px);line-height:1.15}.next p{color:var(--soft);font-size:19px;max-width:56ch}
+@media(max-width:820px){.net canvas{height:760px}.next{grid-template-columns:1fr}}
 </style>
-<div class="net" id="how"><canvas id="net" role="img" aria-label="A network of lights. Touching one spreads light to every point it connects to."></canvas><div class="wrap"><h2>Give it away and you still have it</h2><p class="lead">Touch any light. It spreads to everything it reaches, and the first one never dims. Shared work behaves the same way.</p></div></div>
+<div class="net" id="how"><canvas id="net" role="img" aria-label="A network of lights. Touching one spreads light to every point it connects to."></canvas><div class="wrap"><h2>Give it away and you still have it</h2><p class="lead">Touch any light. It spreads to everything it reaches, and the first one never dims. Shared work behaves the same way.</p></div>
+<div class="next"><h3>Next: sharing from person to person</h3><p>We're building downloads that travel directly between the people who have a copy, the way BitTorrent works. The more people share something, the easier it is to get. Only work its makers chose to share.</p></div></div>
 
 <style>
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px)}.rules h2{font-size:clamp(28px,2.700vw,38px);margin-bottom:14px}.rules p{color:var(--soft)}.rules svg{width:100%;height:auto;margin-bottom:26px}
