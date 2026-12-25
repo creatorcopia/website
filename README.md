@@ -2,7 +2,7 @@
 
 An open commons for software, games, film, music, machines and ideas. Take a copy, make something new, pass it on.
 
-This is an early preview of the website. Apart from The Dawn of Time, the works and creators shown are samples. Sign-in, downloads, saving, export and peer-to-peer sharing are not connected yet.
+This is an early preview of the website. Apart from The Dawn of Time, the works and creators shown are samples. The game's code is in its own repository: [dawn-of-time](https://github.com/creatorcopia/dawn-of-time), under the Mozilla Public License 2.0. Sign-in, downloads, saving, export and peer-to-peer sharing are not connected yet.
 
 ## What belongs in the library
 
