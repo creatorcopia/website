@@ -1,0 +1,803 @@
+{
+ "format": 1,
+ "name": "Free and open alternatives",
+ "updated": "2026-12-25",
+ "guides": [
+  {
+   "slug": "photoshop",
+   "name": "Photoshop",
+   "also": [
+    "Adobe Photoshop"
+   ],
+   "answer": "Use GIMP if you edit photos. Use Krita if you draw or paint. Both are free, with no subscription and no trial.",
+   "picks": [
+    {
+     "id": "gimp",
+     "good": "Retouching, cropping, layers, masks and removing backgrounds. It is the closest match for everyday photo work.",
+     "miss": "The menus and shortcuts are different, so give yourself a few days. There is no built-in version of Adobe's generative AI tools."
+    },
+    {
+     "id": "krita",
+     "good": "Drawing and painting with a tablet, with a large set of brushes. It also handles layers and CMYK color.",
+     "miss": "It is made for artists. Photo retouching tools are thinner than in GIMP."
+    }
+   ],
+   "move": "GIMP and Krita both open PSD files. Simple layers usually come across well. Text layers, smart objects and some effects may be flattened or look different, so keep the original PSD and check each file.",
+   "stay": "Stay if clients send you layered PSD files every day, or if you rely on Generative Fill.",
+   "related": [
+    "lightroom",
+    "illustrator",
+    "premiere-pro"
+   ]
+  },
+  {
+   "slug": "lightroom",
+   "name": "Lightroom",
+   "also": [
+    "Adobe Lightroom"
+   ],
+   "answer": "Use darktable for the full job of sorting and editing raw photos. Use digiKam if organizing thousands of pictures matters more than editing.",
+   "picks": [
+    {
+     "id": "darktable",
+     "good": "Editing raw photos without changing the originals, plus ratings, tags and a library.",
+     "miss": "It is deep, and the first week can feel technical."
+    },
+    {
+     "id": "rawtherapee",
+     "good": "Fine control over detail, color and noise in one photo at a time.",
+     "miss": "It is an editor first. Library tools are basic."
+    },
+    {
+     "id": "digikam",
+     "good": "Albums, tags, face recognition and searching a very large collection.",
+     "miss": "Its editing tools are simpler than darktable's."
+    }
+   ],
+   "move": "Your photos stay where they are, because these programs read the same folders. Edits are the problem. darktable can read some Lightroom adjustments, but not all of them, so export finished versions of your best work before you cancel.",
+   "stay": "Stay if you edit on your phone and computer and need every change to sync on its own.",
+   "related": [
+    "photoshop",
+    "premiere-pro"
+   ]
+  },
+  {
+   "slug": "illustrator",
+   "name": "Illustrator",
+   "also": [
+    "Adobe Illustrator"
+   ],
+   "answer": "Use Inkscape. It is the main free program for logos, icons and anything that has to scale without going blurry.",
+   "picks": [
+    {
+     "id": "inkscape",
+     "good": "Logos, icons, posters, cut files and SVG for the web. Pen, shape, text and path tools are all there.",
+     "miss": "Print work that depends on exact CMYK color takes extra steps. Very large files can feel slow."
+    }
+   ],
+   "move": "Inkscape can open many AI files, as long as they were saved with PDF compatibility, which is Illustrator's usual setting. For the cleanest result, save a copy as SVG from Illustrator first.",
+   "stay": "Stay if a print shop or team requires working AI files, or if you need advanced CMYK tools every day.",
+   "related": [
+    "photoshop",
+    "indesign",
+    "adobe-animate"
+   ]
+  },
+  {
+   "slug": "indesign",
+   "name": "InDesign",
+   "also": [
+    "Adobe InDesign",
+    "Publisher"
+   ],
+   "answer": "Use Scribus. It lays out magazines, flyers, brochures and books, and it makes PDFs that print shops can use.",
+   "picks": [
+    {
+     "id": "scribus",
+     "good": "Multi-page layouts, master pages, CMYK color and print-ready PDFs.",
+     "miss": "Long books with footnotes and heavy styling take more work, and the interface feels older."
+    }
+   ],
+   "move": "Scribus cannot open INDD files. In InDesign, export the document as IDML, then open that in a current version of Scribus. Expect to fix fonts and spacing.",
+   "stay": "Stay if you trade working files with a publisher or design team that uses InDesign.",
+   "related": [
+    "illustrator",
+    "microsoft-office",
+    "adobe-acrobat"
+   ]
+  },
+  {
+   "slug": "premiere-pro",
+   "name": "Premiere Pro",
+   "also": [
+    "Adobe Premiere",
+    "Final Cut Pro",
+    "iMovie"
+   ],
+   "answer": "Use Kdenlive for serious editing. Use Shotcut for something lighter. Use OpenShot if this is your first video.",
+   "picks": [
+    {
+     "id": "kdenlive",
+     "good": "Many tracks, effects, titles, color tools and proxy clips that keep big footage smooth.",
+     "miss": "More panels to learn than the other two."
+    },
+    {
+     "id": "shotcut",
+     "good": "Trimming, joining, filters and exporting almost any format without much setup.",
+     "miss": "Fewer tools for long or complicated projects."
+    },
+    {
+     "id": "openshot-video-editor",
+     "good": "The simplest to learn. Drag clips in, cut, add a title, export.",
+     "miss": "It can slow down on large projects."
+    }
+   ],
+   "move": "None of them open Premiere project files. Finish current projects where they are and start the next one in the new program. Your footage and finished videos work anywhere.",
+   "stay": "Stay if you move projects back and forth with After Effects or a team.",
+   "related": [
+    "photoshop",
+    "adobe-animate",
+    "pro-tools",
+    "snagit"
+   ]
+  },
+  {
+   "slug": "adobe-animate",
+   "name": "Adobe Animate",
+   "also": [
+    "Flash",
+    "Toon Boom"
+   ],
+   "answer": "Use Pencil2D to draw frame by frame. Use Synfig Studio if you want the computer to fill in the movement.",
+   "picks": [
+    {
+     "id": "pencil2d",
+     "good": "Traditional hand-drawn animation, with a light and simple layout.",
+     "miss": "It does not create in-between frames for you."
+    },
+    {
+     "id": "synfig-studio",
+     "good": "Vector animation, cut-out characters and bones, with movement filled in between key poses.",
+     "miss": "It takes a while to learn."
+    }
+   ],
+   "move": "Neither opens FLA files. Export artwork as SVG or PNG and rebuild the motion.",
+   "stay": "Stay if you make interactive web pieces that depend on Animate's code features.",
+   "related": [
+    "illustrator",
+    "premiere-pro",
+    "maya"
+   ]
+  },
+  {
+   "slug": "adobe-acrobat",
+   "name": "Adobe Acrobat",
+   "also": [
+    "Acrobat Pro"
+   ],
+   "answer": "There is no single free swap for all of Acrobat Pro. Pick the tool for the job: PDF Arranger for pages, LibreOffice Draw for changing text, and Xournal++ for writing on a PDF.",
+   "picks": [
+    {
+     "id": "pdf-arranger",
+     "good": "Merging, splitting, rotating, deleting and reordering pages.",
+     "miss": "It does not change what is written on a page."
+    },
+    {
+     "id": "libreoffice-draw",
+     "good": "Changing words or images inside a simple PDF.",
+     "miss": "Complicated layouts can shift, so check the result closely."
+    },
+    {
+     "id": "xournal",
+     "good": "Filling in flat forms, highlighting, and adding notes or a drawn signature.",
+     "miss": "A drawn signature is only a picture. It is not a certified digital signature."
+    },
+    {
+     "id": "okular",
+     "good": "Reading, commenting and filling in PDF forms.",
+     "miss": "It is a reader, not an editor."
+    }
+   ],
+   "move": "Nothing to convert. PDF is an open standard, so your files work in all of these.",
+   "stay": "Stay if you need certified signatures, permanent redaction or accessibility checks for work.",
+   "related": [
+    "microsoft-office",
+    "indesign"
+   ]
+  },
+  {
+   "slug": "microsoft-office",
+   "name": "Microsoft Office",
+   "also": [
+    "Microsoft 365",
+    "Word",
+    "Excel",
+    "PowerPoint"
+   ],
+   "answer": "Use LibreOffice. One free download gives you a word processor, spreadsheets and slides, and it opens Microsoft's files.",
+   "picks": [
+    {
+     "id": "libreoffice-writer",
+     "good": "Letters, reports, resumes and long documents. It opens and saves DOCX.",
+     "miss": "Heavily designed Word files can shift a little."
+    },
+    {
+     "id": "libreoffice-calc",
+     "good": "Budgets, formulas, charts and pivot tables. It opens and saves XLSX.",
+     "miss": "Some Excel macros and newer functions will not run."
+    },
+    {
+     "id": "libreoffice-impress",
+     "good": "Slide decks. It opens and saves PPTX.",
+     "miss": "Some animations and fonts look different."
+    }
+   ],
+   "move": "Open your files as they are. If you send documents to people on Microsoft Office, save as DOCX, XLSX or PPTX, and send a PDF when the look has to be exact.",
+   "stay": "Stay if you edit the same document live with other people, or your job depends on Excel macros.",
+   "related": [
+    "outlook",
+    "onenote",
+    "visio",
+    "adobe-acrobat"
+   ]
+  },
+  {
+   "slug": "outlook",
+   "name": "Outlook",
+   "also": [
+    "Microsoft Outlook"
+   ],
+   "answer": "Use Thunderbird. It handles email, calendar and contacts, and it works with Gmail, Yahoo, iCloud and most other accounts.",
+   "picks": [
+    {
+     "id": "thunderbird",
+     "good": "Several accounts in one place, a calendar, strong search and filters that sort mail for you.",
+     "miss": "Support for Microsoft Exchange work accounts started with email. Check whether calendar and contacts work for yours before you switch."
+    },
+    {
+     "id": "evolution",
+     "good": "People on Linux who want something that looks and works like classic Outlook.",
+     "miss": "Linux only. Exchange needs an add-on."
+    }
+   ],
+   "move": "If your mail lives with a provider such as Gmail, add the account and your messages appear. Mail saved only in a PST file on your computer takes extra steps to bring over.",
+   "stay": "Stay if your workplace runs on Exchange calendars, shared mailboxes and meeting rooms.",
+   "related": [
+    "microsoft-office",
+    "google-chrome",
+    "zoom"
+   ]
+  },
+  {
+   "slug": "onenote",
+   "name": "OneNote",
+   "also": [
+    "Microsoft OneNote"
+   ],
+   "answer": "Use Xournal++ if you write by hand. Use Joplin if you type and want your notes on your phone too.",
+   "picks": [
+    {
+     "id": "xournal",
+     "good": "Handwriting with a stylus, and writing on top of PDF slides or worksheets.",
+     "miss": "It is mainly for computers, with no built-in sync."
+    },
+    {
+     "id": "joplin",
+     "good": "Typed notes, checklists, notebooks and web pages, synced across phone and computer.",
+     "miss": "Notes are laid out as text. You cannot place things anywhere on the page as in OneNote."
+    }
+   ],
+   "move": "Export the notebooks you care about to PDF first. PDFs open in both programs. Moving editable notes across takes more work, so start new notes in the new place.",
+   "stay": "Stay if you share live notebooks with a class or team.",
+   "related": [
+    "evernote",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "evernote",
+   "name": "Evernote",
+   "also": [],
+   "answer": "Use Joplin. It imports Evernote's own export files and works on phones and computers.",
+   "picks": [
+    {
+     "id": "joplin",
+     "good": "Notebooks, tags, attachments, a web clipper and optional encryption when you sync.",
+     "miss": "You choose where notes sync, so setup takes a few more minutes."
+    },
+    {
+     "id": "zim",
+     "good": "A personal wiki saved as plain text files on your computer.",
+     "miss": "No official phone app."
+    },
+    {
+     "id": "cherrytree",
+     "good": "Large collections of notes arranged like a tree, kept in one file.",
+     "miss": "Computer only."
+    }
+   ],
+   "move": "In Evernote, export each notebook as an ENEX file. In Joplin, choose File, then Import, then the ENEX option. Check a few notes with tables or attachments afterward.",
+   "stay": "Stay if you depend on searching for words inside photos and scans.",
+   "related": [
+    "onenote",
+    "dropbox"
+   ]
+  },
+  {
+   "slug": "visio",
+   "name": "Visio",
+   "also": [
+    "Microsoft Visio"
+   ],
+   "answer": "Use LibreOffice Draw. It opens many Visio files and handles flowcharts, org charts and simple floor plans.",
+   "picks": [
+    {
+     "id": "libreoffice-draw",
+     "good": "Flowcharts and diagrams with connectors that stay attached. It opens VSD and VSDX files.",
+     "miss": "Fewer ready-made shapes than Visio."
+    },
+    {
+     "id": "dia",
+     "good": "Quick technical diagrams with simple shape sets.",
+     "miss": "It is an older program and looks it."
+    }
+   ],
+   "move": "Open the Visio file in Draw and look over the text and connectors. Draw saves in its own format or PDF, not back to Visio.",
+   "stay": "Stay if coworkers must edit the same Visio file, or your diagrams link to live data.",
+   "related": [
+    "microsoft-office",
+    "autocad"
+   ]
+  },
+  {
+   "slug": "quicken",
+   "name": "Quicken",
+   "also": [
+    "Mint"
+   ],
+   "answer": "Use HomeBank for a simple household budget. Use KMyMoney if you want something close to Quicken. Use GnuCash if you want real bookkeeping.",
+   "picks": [
+    {
+     "id": "homebank",
+     "good": "Seeing where money goes, with easy charts and budgets.",
+     "miss": "It is not meant for detailed investment tracking."
+    },
+    {
+     "id": "kmymoney",
+     "good": "Accounts, categories, scheduled bills and reports, laid out in a familiar way.",
+     "miss": "Connecting directly to a bank depends on the bank."
+    },
+    {
+     "id": "gnucash",
+     "good": "Double-entry books that also cover investments and small business.",
+     "miss": "You need to learn how double-entry works."
+    }
+   ],
+   "move": "Export your accounts from Quicken as QIF files, which all three can import. Afterward, compare the ending balance of each account before you trust it.",
+   "stay": "Stay if automatic bank downloads are the main reason you use Quicken.",
+   "related": [
+    "quickbooks",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "quickbooks",
+   "name": "QuickBooks",
+   "also": [
+    "QuickBooks Desktop",
+    "QuickBooks Online"
+   ],
+   "answer": "Use GnuCash if you are a freelancer or very small business that can enter its own transactions. It covers invoices, bills and proper books for free.",
+   "picks": [
+    {
+     "id": "gnucash",
+     "good": "Double-entry accounting, invoices, bills, customers, vendors, and profit and loss reports.",
+     "miss": "It will not run payroll for you. Bank connections are limited, and it is built for one person at a time."
+    }
+   ],
+   "move": "GnuCash cannot open QuickBooks company files. The usual way is to pick a clean date, such as the first day of a new year, enter your opening balances and keep the old records for reference. Ask your accountant which reports they need first.",
+   "stay": "Stay if you run payroll through it, have several people in the books, or your accountant works inside your account.",
+   "related": [
+    "quicken",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "dropbox",
+   "name": "Dropbox",
+   "also": [
+    "Google Drive",
+    "OneDrive",
+    "iCloud Drive"
+   ],
+   "answer": "Use Syncthing if you only want the same files on your own devices. Use Nextcloud if you want a private cloud with sharing links and a website to log in to.",
+   "picks": [
+    {
+     "id": "syncthing",
+     "good": "Keeping folders matched between your devices with no company in the middle and no storage bill.",
+     "miss": "Two devices have to be on at the same time to sync. There are no simple sharing links."
+    },
+    {
+     "id": "nextcloud",
+     "good": "Files, sharing links, calendar and contacts, with phone apps.",
+     "miss": "You need your own server or a hosting provider, and a provider may charge."
+    },
+    {
+     "id": "onionshare",
+     "good": "Sending a file straight to one person without uploading it to a company.",
+     "miss": "It is for one-time sending, not storage."
+    }
+   ],
+   "move": "Download everything from Dropbox to a folder on your computer, then point the new program at that folder. Keep Dropbox until you have checked that all of it arrived. Syncing is not a backup, so keep a separate copy of what matters.",
+   "stay": "Stay if you share folders with many people who will not install anything.",
+   "related": [
+    "evernote",
+    "lastpass"
+   ]
+  },
+  {
+   "slug": "lastpass",
+   "name": "LastPass",
+   "also": [
+    "1Password"
+   ],
+   "answer": "Use KeePassXC. Your passwords live in one locked file that you keep, not on a company's servers.",
+   "picks": [
+    {
+     "id": "keepassxc",
+     "good": "Storing and creating passwords, filling them into your browser, and storing two-step codes.",
+     "miss": "Nothing syncs by itself, and it has no phone app of its own. Phones need a compatible KeePass app."
+    }
+   ],
+   "move": "Export your vault from LastPass as a CSV file and import it into KeePassXC. That CSV is not locked, so delete it as soon as you have checked the import. Write your master password down and keep it somewhere safe, because nobody can reset it for you.",
+   "stay": "Stay with a hosted service if you share passwords with family, or if you know you will not keep a backup of the file.",
+   "related": [
+    "dropbox",
+    "google-chrome"
+   ]
+  },
+  {
+   "slug": "zoom",
+   "name": "Zoom",
+   "also": [
+    "Google Meet",
+    "Microsoft Teams"
+   ],
+   "answer": "Use Jitsi Meet for a video call people can join from a link, with nothing to install on a computer. Use Jami to call people directly without a company server.",
+   "picks": [
+    {
+     "id": "jitsi-meet",
+     "good": "Group calls in a web browser, screen sharing and chat. Guests do not need an account.",
+     "miss": "On the free public site, the person starting the call signs in with a Google, GitHub or Facebook account. Running your own server avoids that."
+    },
+    {
+     "id": "jami",
+     "good": "Private calls and messages that go between people's devices.",
+     "miss": "Everyone has to install it, and big groups are harder."
+    }
+   ],
+   "move": "Nothing to move. Send a Jitsi link in place of a Zoom link for your next small meeting and see how it goes.",
+   "stay": "Stay if you host large webinars or need phone dial-in and recordings handled for you.",
+   "related": [
+    "outlook",
+    "google-chrome"
+   ]
+  },
+  {
+   "slug": "autocad",
+   "name": "AutoCAD",
+   "also": [
+    "AutoCAD LT"
+   ],
+   "answer": "Use LibreCAD for flat 2D drawings. Use FreeCAD if you need 3D parts or buildings.",
+   "picks": [
+    {
+     "id": "librecad",
+     "good": "Floor plans and 2D technical drawings, with layers and dimensions.",
+     "miss": "2D only. DXF is its main format, and support for DWG is limited."
+    },
+    {
+     "id": "freecad",
+     "good": "3D parts you can change later by editing their dimensions, plus tools for buildings.",
+     "miss": "It takes time to learn, and opening DWG files needs an extra converter."
+    }
+   ],
+   "move": "Save or ask for drawings as DXF, which both programs open. Check scale, fonts and line styles after opening.",
+   "stay": "Stay if contractors or clients require finished DWG files.",
+   "related": [
+    "solidworks",
+    "visio",
+    "maya"
+   ]
+  },
+  {
+   "slug": "solidworks",
+   "name": "SolidWorks",
+   "also": [
+    "Fusion 360"
+   ],
+   "answer": "Use FreeCAD. It is the main free program for designing parts by their dimensions. SolveSpace is a smaller choice for simple parts.",
+   "picks": [
+    {
+     "id": "freecad",
+     "good": "Sketches, 3D parts, assemblies, technical drawings and files for 3D printing.",
+     "miss": "Big assemblies can be slow, and some tools feel rough next to SolidWorks."
+    },
+    {
+     "id": "solvespace",
+     "good": "Simple mechanical parts and testing how linkages move, in a very small program.",
+     "miss": "No rounded-edge tool as complete as the big programs have."
+    }
+   ],
+   "move": "Neither opens SolidWorks files directly. Export parts as STEP. The shape comes across, but the editing history does not.",
+   "stay": "Stay if you need built-in simulation your employer trusts, or you share native files with a team.",
+   "related": [
+    "autocad",
+    "maya"
+   ]
+  },
+  {
+   "slug": "maya",
+   "name": "Maya and 3ds Max",
+   "also": [
+    "Maya",
+    "3ds Max",
+    "Cinema 4D"
+   ],
+   "answer": "Use Blender. It covers modeling, animation, effects and rendering, and professional studios use it too.",
+   "picks": [
+    {
+     "id": "blender",
+     "good": "Modeling, sculpting, rigging, animation, rendering, compositing and even video editing in one download.",
+     "miss": "Its shortcuts and layout are its own, so your habits from Maya will slow you down at first."
+    }
+   ],
+   "move": "Export models as FBX or OBJ, or whole scenes as USD or Alembic. Expect to redo materials and complicated rigs.",
+   "stay": "Stay if a studio pipeline is built around Maya tools.",
+   "related": [
+    "unity",
+    "solidworks",
+    "adobe-animate"
+   ]
+  },
+  {
+   "slug": "unity",
+   "name": "Unity",
+   "also": [
+    "Unreal Engine"
+   ],
+   "answer": "Use Godot. It makes 2D and 3D games, and you owe nobody a fee or a share of sales, however well your game does.",
+   "picks": [
+    {
+     "id": "godot",
+     "good": "2D games, small and medium 3D games, and learning. It is a small download with an easy scripting language, and there is a C# version.",
+     "miss": "Fewer ready-made assets and tutorials than Unity. Putting a game on consoles usually means working with an outside company."
+    }
+   ],
+   "move": "There is no automatic way to move a whole Unity project. Art, sound and models can be reused. Code has to be rewritten. It is best to switch between games.",
+   "stay": "Stay if your game is nearly finished, or it needs top-end 3D graphics.",
+   "related": [
+    "maya",
+    "fl-studio"
+   ]
+  },
+  {
+   "slug": "pro-tools",
+   "name": "Pro Tools",
+   "also": [
+    "Logic Pro"
+   ],
+   "answer": "Use Ardour for recording and mixing many tracks. Use Audacity if you only need to record and clean up one voice or podcast.",
+   "picks": [
+    {
+     "id": "ardour",
+     "good": "Multitrack recording, mixing, automation and plugins.",
+     "miss": "The code is free, but the project asks for a payment for its ready-made downloads. Many Linux systems include it at no charge."
+    },
+    {
+     "id": "audacity",
+     "good": "Podcasts, voice recordings, trimming and noise removal.",
+     "miss": "It is not made for mixing a full band session."
+    }
+   ],
+   "move": "Export each track as a full-length WAV file starting at zero, then drop them all into the new program. That works between any two recording programs.",
+   "stay": "Stay if studios you work with trade Pro Tools sessions.",
+   "related": [
+    "fl-studio",
+    "premiere-pro"
+   ]
+  },
+  {
+   "slug": "fl-studio",
+   "name": "FL Studio",
+   "also": [],
+   "answer": "Use LMMS. It has the same idea of building songs from patterns, with a beat editor, piano roll and synths.",
+   "picks": [
+    {
+     "id": "lmms",
+     "good": "Beats, melodies and electronic music, with built-in synths and support for many VST plugins.",
+     "miss": "The stable version does not record a microphone. Record vocals in Audacity and bring in the file."
+    },
+    {
+     "id": "hydrogen",
+     "good": "Programming drum patterns that sound like a real kit.",
+     "miss": "Drums only."
+    }
+   ],
+   "move": "Do not count on opening FL Studio project files. Export your patterns as MIDI and your sounds as WAV, then bring those in.",
+   "stay": "Stay if your songs depend on FL Studio's own plugins.",
+   "related": [
+    "pro-tools",
+    "unity"
+   ]
+  },
+  {
+   "slug": "matlab",
+   "name": "MATLAB",
+   "also": [],
+   "answer": "Use GNU Octave. Its language is very close to MATLAB, so many scripts run with small changes or none.",
+   "picks": [
+    {
+     "id": "gnu-octave",
+     "good": "Coursework, matrix math, plotting and running existing M-files.",
+     "miss": "Some toolboxes have no match, and heavy code can run slower."
+    },
+    {
+     "id": "scilab",
+     "good": "Engineering work. It includes Xcos, which does a job like Simulink's.",
+     "miss": "The language is similar but not the same, so scripts need editing."
+    }
+   ],
+   "move": "Open your M-files in Octave and run them. If one stops, the cause is often a toolbox function, so look for an Octave package with the same job.",
+   "stay": "Stay if you need Simulink or a specific toolbox that your work requires.",
+   "related": [
+    "spss",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "spss",
+   "name": "SPSS",
+   "also": [
+    "IBM SPSS Statistics"
+   ],
+   "answer": "Use GNU PSPP. It reads SPSS data files and uses the same style of commands and menus.",
+   "picks": [
+    {
+     "id": "gnu-pspp",
+     "good": "Descriptive statistics, t-tests, ANOVA, regression, factor analysis and reliability tests.",
+     "miss": "Advanced models are missing, and charts are basic."
+    }
+   ],
+   "move": "Open your SAV files directly. Run one analysis in both programs and compare the numbers before you rely on it.",
+   "stay": "Stay if your course or journal requires a method PSPP lacks. R is another free choice if you are willing to write code.",
+   "related": [
+    "matlab",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "arcgis",
+   "name": "ArcGIS",
+   "also": [
+    "ArcGIS Pro"
+   ],
+   "answer": "Use QGIS. It is a full mapping program used by governments, universities and businesses.",
+   "picks": [
+    {
+     "id": "qgis-desktop",
+     "good": "Making maps, analyzing layers, editing data and printing layouts, with a large library of add-ons.",
+     "miss": "Publishing maps online takes separate tools. Some specialist ArcGIS tools have no exact match."
+    }
+   ],
+   "move": "Shapefiles and GeoPackages open directly, and most file geodatabases do too. Map projects do not carry over, so rebuild the styling.",
+   "stay": "Stay if your organization works inside ArcGIS Online.",
+   "related": [
+    "autocad",
+    "matlab"
+   ]
+  },
+  {
+   "slug": "snagit",
+   "name": "Snagit",
+   "also": [],
+   "answer": "Use Flameshot for quick screenshots with arrows and blur. Use OBS Studio when you need to record video.",
+   "picks": [
+    {
+     "id": "flameshot",
+     "good": "Grabbing part of the screen and marking it up straight away.",
+     "miss": "No scrolling capture and no video."
+    },
+    {
+     "id": "ksnip",
+     "good": "Screenshots with numbered steps, stickers and tabs for several captures.",
+     "miss": "No video."
+    },
+    {
+     "id": "obs-studio",
+     "good": "Recording your screen, camera and sound.",
+     "miss": "More setup than Snagit, and no editing."
+    }
+   ],
+   "move": "Nothing to move. Your old captures are ordinary picture and video files.",
+   "stay": "Stay if you use scrolling capture or templates every day.",
+   "related": [
+    "premiere-pro",
+    "microsoft-office"
+   ]
+  },
+  {
+   "slug": "google-chrome",
+   "name": "Google Chrome",
+   "also": [
+    "Chrome",
+    "Microsoft Edge",
+    "Safari"
+   ],
+   "answer": "Use Firefox. It is made by a different organization, runs on its own engine, and lets you change where your searches start.",
+   "picks": [
+    {
+     "id": "firefox",
+     "good": "Everyday browsing on phones and computers, strong ad-blocking add-ons, and sync between devices.",
+     "miss": "A few sites are only tested in Chrome and may act up."
+    },
+    {
+     "id": "qutebrowser",
+     "good": "People who want to browse almost entirely by keyboard.",
+     "miss": "Not for beginners, and it uses the same engine family as Chrome."
+    }
+   ],
+   "move": "Firefox offers to import your bookmarks, history and passwords from Chrome when you set it up. Then open Settings, choose Search, and pick the search engine you want to start with.",
+   "stay": "Keep Chrome installed as a backup for the odd site that needs it.",
+   "related": [
+    "lastpass",
+    "outlook",
+    "youtube"
+   ]
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube",
+   "also": [
+    "Vimeo"
+   ],
+   "answer": "For publishing without depending on one company, use PeerTube. It is a network of independent video sites that can follow each other.",
+   "picks": [
+    {
+     "id": "peertube",
+     "good": "Hosting your own videos, with your own rules, no ads pushed on viewers and no single owner.",
+     "miss": "Far fewer viewers, no built-in ad income, and you need to join a site that accepts you or run one."
+    }
+   ],
+   "move": "Keep your YouTube channel and add PeerTube next to it. PeerTube can import videos from a YouTube channel on sites that turn that feature on.",
+   "stay": "Stay on YouTube for reach. The point of a second home is that losing one does not mean losing everything.",
+   "related": [
+    "twitter",
+    "google-chrome"
+   ]
+  },
+  {
+   "slug": "twitter",
+   "name": "Twitter / X",
+   "also": [
+    "Twitter",
+    "X",
+    "Threads"
+   ],
+   "answer": "Use Mastodon. It works like early Twitter, but it is thousands of connected servers with no single owner.",
+   "picks": [
+    {
+     "id": "mastodon",
+     "good": "Following people in the order they post, with no ads, and moving to another server without losing your followers.",
+     "miss": "Fewer celebrities and brands. You have to choose a server first, and old posts do not move with you."
+    }
+   ],
+   "move": "Pick a server whose rules you like, set up your profile, and put your new address in your old bio so people can find you.",
+   "stay": "Keep the old account if your audience or work is there.",
+   "related": [
+    "youtube",
+    "zoom"
+   ]
+  }
+ ]
+}
