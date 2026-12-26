@@ -32,9 +32,26 @@ One work, one record. It says what the work is, what you can do with it and wher
 | `tags` | no | Up to 14 words people might search for |
 | `from` | no | The `id` or web address of each work this one was built from |
 | `files` | no | Downloads. Each has a `url` or `magnet` link, a `sha256` fingerprint and a `size` in bytes. |
+| `help` | no | What the work still needs. See [Asking for help](#asking-for-help). |
 | `key`, `sig` | not used yet | Kept for signed records, so anyone can check who published a work. The method will be set in a later format. |
 
 A catalog is a file with `format`, `name`, `updated` and a list called `works`. Programs must ignore fields they don't know.
+
+## Asking for help
+
+`help` is a list. Each line shows up on the [Help build](https://creatorcopia.com/#help) page.
+
+```json
+"help": [
+  {"skill": "Translation", "need": "Put the menus in Spanish", "more": "About 200 short lines of text."}
+]
+```
+
+- `skill`: Code, Design, Art, 3D, Sound, Writing, Translation or Testing
+- `need`: the job in a few words, up to 80 characters
+- `more`: one or two sentences, up to 200 characters. You can leave it out.
+
+If `source` is a GitHub address, "Offer to help" opens a new issue there. Take a line out once the job is done.
 
 ## Rules for works in `catalog/works.json`
 
