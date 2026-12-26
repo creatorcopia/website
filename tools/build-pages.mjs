@@ -33,7 +33,7 @@ for(const g of guides){
 `<h1>Free and open ${many?'alternatives':'alternative'} to ${esc(g.name)}</h1>
 <p class="answer">${esc(g.answer)}</p>
 <h2>${many?'Your choices':'What to expect'}</h2>
-${g.picks.map(p=>{const w=works[p.id];return `<section class="pick"><h3>${esc(w.title)}</h3><p class="m">${esc((w.runs||[]).join(', '))} · Free and open source, ${esc(w.license)}</p><dl><div><dt>Good for</dt><dd>${esc(p.good)}</dd></div><div><dt>What you give up</dt><dd>${esc(p.miss)}</dd></div></dl><a class="btn" href="${esc(w.home)}" target="_blank" rel="noopener noreferrer">Go to the ${esc(w.title)} website</a></section>`}).join('\n')}
+${g.picks.map(p=>{const w=works[p.id];return `<section class="pick"><h3>${esc(w.title)}</h3><p class="m">${esc((w.runs||[]).join(', '))} · Free and open source, ${esc(w.license)}</p><dl><div><dt>Good for</dt><dd>${esc(p.good)}</dd></div><div><dt>What you give up</dt><dd>${esc(p.miss)}</dd></div><div class="host"><dt>Who runs it, and can it cost you?</dt><dd>${esc(p.host||'You do. It runs on your own computer, with no account and no bill.')}</dd></div></dl><a class="btn" href="${esc(w.home)}" target="_blank" rel="noopener noreferrer">Go to the ${esc(w.title)} website</a></section>`}).join('\n')}
 <h2>Moving your files</h2><p>${esc(g.move)}</p>
 <h2>When to stay with ${esc(g.name)}</h2><p>${esc(g.stay)}</p>
 <h2>Other ways out</h2><ul class="links">${g.related.map(link).join('')}</ul>
@@ -44,6 +44,7 @@ const groups=[['Photos, design and video',['photoshop','lightroom','illustrator'
 const listed=groups.flatMap(g=>g[1]);for(const g of guides)if(!listed.includes(g.slug))throw Error(g.slug+' is not in a group');
 writeFileSync(at(`${DIR}/index.html`),page(`/${DIR}/`,'Free and open alternatives to the apps you pay for','Plain answers on what to use instead of Photoshop, Microsoft Office, QuickBooks and more. No ads, no paid placement and no affiliate links.',
 `<h1>Find the free version</h1><p class="answer">Plain answers on what to use instead, what you give up and how to move your files. Nobody paid to be on these pages.</p>
+<div class="box"><h2>Before you leave, check who hosts it</h2><p>Free software and free hosting are different things. The program can cost nothing while the company storing your files sends a bill. There are three kinds:</p><ul class="kinds"><li><b>It runs on your device.</b> Nobody can raise the price or shut you out. You look after your own backups.</li><li><b>Someone else hosts it.</b> You may pay a company, and that can be worth it. The difference from a locked service is that you can move to another host, or run it yourself.</li><li><b>You host it.</b> You have the most control. You also pay for the server and do the upkeep.</li></ul><p>A paid host is not a trap by itself. Being unable to leave is. Before you sign up, ask three things: Can I export everything? Can another company run the same software? What happens to my files if I stop paying?</p></div>
 ${groups.map(([t,s])=>`<h2>${t}</h2><ul class="links">${s.map(link).join('')}</ul>`).join('\n')}
 ${search}`));
 const code='<script src="https://creatorcopia.com/search-box.js" async></script>';
