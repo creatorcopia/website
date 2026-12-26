@@ -30,12 +30,12 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 .top{position:sticky;top:0;z-index:20;background:rgb(6 28 38/.94);height:68px;margin-bottom:-68px;transition:background .3s}.top.clear{background:linear-gradient(rgb(5 24 32/.78),rgb(5 24 32/0))}
 .top .wrap{display:flex;align-items:center;gap:26px;height:68px}.logo{display:flex;align-items:center;gap:11px;font:600 20px var(--display);letter-spacing:-.03em;text-decoration:none}
 .soon{position:fixed;z-index:25;left:0;right:0;bottom:0;background:#f6efe9;color:#08222d;font-size:15px;text-align:center;padding:9px 18px}footer{padding-bottom:110px!important}#toast{bottom:64px!important}.logo img{width:auto;height:36px}.top nav{display:flex;gap:4px;margin-left:auto}.top nav a{padding:11px 13px;text-decoration:none;border-radius:6px;white-space:nowrap}.top nav a:hover{background:rgb(255 255 255/.1)}.top nav a[aria-current]{color:var(--glow)}.top .btn{min-height:44px;padding:0 18px;font-size:16px}
-@media(max-width:820px){.top{height:104px;margin-bottom:-104px}.top .wrap{flex-wrap:wrap;height:104px;gap:0 12px;align-content:center}.top .btn{margin-left:auto}.top nav{order:3;width:calc(100% + 20px);margin:2px -10px 0;justify-content:space-between}.top nav a{padding:10px;font-size:15px}}
+@media(max-width:820px){.top{height:104px;margin-bottom:-104px}.top .wrap{flex-wrap:wrap;height:104px;gap:0 12px;align-content:center}.top .btn{margin-left:auto}.top nav{order:3;width:calc(100% + 20px);margin:2px -10px 0;justify-content:space-between}.top nav a{padding:10px;font-size:15px}.top nav a:first-child{display:none}}
 </style>
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#library">Library</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#library">Library</a><a href="#updates">Updates</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. Apart from The Dawn of Time, the works and creators shown are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
+<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators shown are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
 <!-- ============ HOME ============ -->
 <section data-view="home">
 <style>
@@ -48,6 +48,17 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 </style>
 <div class="hero" id="hero"><picture><img src="img/hero.jpg" alt="A person on a narrow pier facing a sea of glowing glass towers joined by arcs of light, with a vast luminous ring on the horizon"></picture><canvas id="motes" aria-hidden="true"></canvas>
 <div class="wrap"><h1>Everything here is yours to build on</h1><div class="in"><p>Creatorcopia is a free library of things people make and share: software, games, film, music, machines and ideas. Take a copy, change it, and share what you make. Nothing here is for sale.</p><div class="acts"><a class="btn" href="#library">Enter the library</a><a class="btn alt" href="#contribute">Contribute</a></div></div></div></div>
+
+<style>
+.feed .head{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap}.feed ol{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;gap:20px}
+.post{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);background:var(--panel);border-radius:10px;overflow:hidden}.post.text{grid-template-columns:1fr}
+.vidbox{position:relative;background:#081418}.vidbox button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}.vidbox iframe{display:block;width:100%;height:100%;border:0}
+.vidbox button::before{content:"";position:absolute;left:50%;top:32%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgb(5 24 32/.86);transition:background .2s}.vidbox button::after{content:"";position:absolute;left:50%;top:32%;margin:-17px -10px;border:solid transparent;border-width:17px 0 17px 28px;border-left-color:var(--glow)}.vidbox button:hover::before{background:#000}
+.post .body{padding:clamp(24px,3.4vw,48px);align-self:center}.post .by{color:var(--soft);font-size:16px}.post h3{font-size:clamp(25px,2.500vw,36px);line-height:1.15;margin:12px 0 16px}.post .body h3+p{color:var(--soft);font-size:18px;max-width:54ch;margin-top:0}
+.feed .ask{color:var(--soft);margin-top:24px;max-width:68ch}
+@media(max-width:820px){.post{grid-template-columns:1fr}}
+</style>
+<div class="band feed" id="updates"><div class="wrap"><div class="head"><div><h2>Community updates</h2><p class="lead">New apps, technology, games, films and news from people who make things. Newest first, never ranked.</p></div><a class="btn" id="addup" target="_blank" rel="noopener">Post an update</a></div><ol id="posts"></ol><p class="ask">Posting straight from this page is coming soon. Until then, anyone can send an update through GitHub with a free account, and we read each one before it appears here. Share links and your own work, not copies of someone else's.</p></div></div>
 
 <style>
 .mean{background:var(--deeper)}.mean .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);gap:clamp(36px,7vw,110px);align-items:center}.mean svg{width:100%;max-width:520px;height:auto;overflow:visible;cursor:pointer}
@@ -176,6 +187,10 @@ const works=[
 {id:'mesh',t:'Open Relay',k:'Software',by:'Teo Lindqvist',d:'Moves large files directly between people, with no company in the middle.',from:[],to:['city']},
 {id:'dunes',t:'Mirror Season',k:'Art',by:'Ines Duarte',d:'A walkable desert installation, built for headsets and free to restage anywhere.',from:['turbine','pins'],to:[]},
 {id:'shelf',t:'The Long Shelf',k:'Writing',by:'Sol Rivera',d:'A repair manual for almost everything, extended by whoever fixes something next.',from:[],to:['turbine']}];
+/* ---- community updates: add new ones at the top. k: topic, yt: YouTube id, ar: video shape, img: still picture, url: link ---- */
+const updates=[
+{d:'2026-12-25',k:'Film',by:'Joseph Sack',t:"Imagine trying to build a tollbooth on a road that hasn't been built yet",x:'Now imagine thousands of people building thousands of roads faster than you can install tollbooths. A short animated film about Escape Velocity, the hypothesis behind Creatorcopia.',yt:'96925H-XRkU',ar:'4/5',img:'img/tollbooth.jpg'}
+];
 const get=id=>works.find(w=>w.id===id),src=w=>w.img||`img/${w.id}.jpg`,lic=k=>k==='Hardware'?'CERN-OHL-S':k==='Software'||k==='Game'?'AGPL':'CC BY-SA';
 const card=w=>`<a class="card" href="#work-${w.id}"><figure><img src="${src(w)}" alt="" loading="lazy"></figure><b>${esc(w.t)}</b><span>${w.k} by ${esc(w.by)}</span></a>`;
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3800)};
@@ -223,11 +238,15 @@ const ml=k=>k==='Software'||k==='Game'?$('mls').value:lic(k);
 const pv=()=>{const w=draft(),f=get($('mfrom').value);$('mlw').hidden=!(w.k==='Software'||w.k==='Game');$('magr').textContent=`I agree to release it under ${ml(w.k)}, so shared versions of it stay open.`;$('prev').innerHTML=`<img src="${w.img}" alt=""><figcaption><b>${esc(w.t)}</b>${w.k} by ${esc(w.by)}</figcaption>`;$('mlic').textContent=`Free to take. License: ${ml(w.k)}. ${f?`Credit to ${f.t} is attached automatically.`:'This one starts a new lineage.'}${$('mai').selectedIndex===2?' It will be labeled as AI-generated.':''}`;$('sw').innerHTML=cov.map((c,i)=>`<button type="button" aria-label="Sample cover ${i+1}" aria-pressed="${!own&&i===pc}" data-i="${i}"><img src="img/${c}.jpg" alt=""></button>`).join('')};
 $('sw').onclick=e=>{const b=e.target.closest('button');if(b){pc=+b.dataset.i;own='';$('mfile').value='';pv()}};$('mfile').onchange=e=>{const f=e.target.files[0];own=f?URL.createObjectURL(f):'';pv()};$('mk').oninput=pv;
 $('mk').onsubmit=e=>{e.preventDefault();if(!$('mok').checked){$('mmsg').textContent='Tick the box above to confirm the work is yours to share.';return}const w=draft(),f=$('mfrom').value;Object.assign(w,{id:'w'+Date.now(),d:'Newly contributed.',lic:ml(w.k),from:f?[f]:[],to:[]});works.push(w);order.unshift(w.id);$('mfrom').add(new Option(`${w.t} by ${w.by}`,w.id));if(f)get(f).to.push(w.id);$('mok').checked=false;$('mmsg').textContent='';lib();location.hash='work-'+w.id;toast('Added for this visit. Connect a database to keep it.')};
+/* updates: the YouTube player loads only after someone presses play */
+$('posts').innerHTML=[...updates].sort((a,b)=>b.d.localeCompare(a.d)).map(u=>`<li class="post${u.yt?'':' text'}">${u.yt?`<div class="vidbox" style="aspect-ratio:${u.ar||'16/9'}"><button data-yt="${u.yt}" aria-label="Play video: ${esc(u.t)}"><img src="${u.img}" alt="" loading="lazy"></button></div>`:''}<div class="body"><p class="by">${esc(u.k)} · ${esc(u.by)} · <time datetime="${u.d}">${new Date(u.d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</time></p><h3>${esc(u.t)}</h3><p>${esc(u.x)}${u.url?` <a href="${esc(u.url)}" target="_blank" rel="noopener">Read more</a>`:''}</p></div></li>`).join('');
+$('posts').onclick=e=>{const b=e.target.closest('[data-yt]');if(b)b.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${b.getAttribute('aria-label').slice(12)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
+$('addup').href='https://github.com/creatorcopia/website/issues/new?title='+encodeURIComponent('Update: ')+'&body='+encodeURIComponent('Topic (app, technology, game, film, music, community):\n\nWhat is new, in two or three sentences:\n\nLink or YouTube address:\n\nName to credit:\n');
 /* creator */
 $('mine').innerHTML=['city','pins','planet'].map(get).map(card).join('');$('exp').onclick=()=>{const l=[['p1','identity'],['p2','work'],['p3','audience']].filter(([i])=>$(i).checked).map(x=>x[1]);$('expm').textContent=l.length?`Ready to pack: ${l.join(', ')}. Connect your export service here.`:'Pick at least one thing to take.'};
 /* pages */
 const bar=()=>$('top').classList.toggle('clear',scrollY<60);addEventListener('scroll',bar,{passive:true});
-const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('work')?'work':h==='lineage'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else scrollTo(0,0);bar()};
+const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('work')?'work':h==='lineage'||h==='updates'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'||h==='updates'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else if(h==='updates')$('updates').scrollIntoView();else scrollTo(0,0);bar()};
 addEventListener('hashchange',go);lib();pv();go();lw=innerWidth;
 }
 </script>
