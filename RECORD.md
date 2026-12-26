@@ -56,11 +56,12 @@ If `source` is a GitHub address, "Offer to help" opens a new issue there. Take a
 ## Rules for works in `catalog/works.json`
 
 - You made it, or it is openly licensed.
-- It is free to take: no price, no paywall, no paid upgrade.
+- It is free to take: no price, paywall, subscription, paid upgrade or ads.
 - Software and games use the AGPL, or the MPL when the AGPL can't work. Films, music, art and writing use CC BY-SA. Hardware uses CERN-OHL-S.
 - While a work is listed, every new version its maker releases is open too. This covers that work, not the maker's other projects.
 - A maker can take a work off the list at any time. After that, their new versions are up to them. Copies already shared stay open, and so does anything other people added.
 - If a listed work gets a closed version, the listing comes down.
+- These rules cover what is listed here. Away from Creatorcopia, the license decides: anyone may sell or use a work commercially, as long as the work they took stays open, with their changes to it.
 - Nobody can pay for placement, and records carry no scores.
 
 ## Add yours
