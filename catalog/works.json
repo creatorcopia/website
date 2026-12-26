@@ -1,8 +1,18 @@
-{"format": 1,
+{
+"format": 1,
 "name": "Creatorcopia works",
 "updated": "2026-12-25",
 "note": "Works shared through Creatorcopia by the people who made them.",
 "works": [
-{"id": "dawn-of-time", "title": "The Dawn of Time", "maker": "Joseph Sack", "kind": "Game", "about": "You start as a caveman, live and die, and wake up in a later age with some of your memories. In development. The code is available, and there is no playable download yet.", "license": "MPL-2.0", "home": "https://creatorcopia.com/#work-dawn", "source": "https://github.com/creatorcopia/dawn-of-time", "version": "in development", "tags": ["reincarnation", "history", "caveman", "role-playing", "unreal engine", "open world"]},
-{"id": "creatorcopia-website", "title": "The Creatorcopia website", "maker": "Joseph Sack", "kind": "Software", "about": "The code for this site, including this search. Copy it and run your own. The pictures and logo are not included in the license.", "license": "AGPL-3.0-only", "home": "https://creatorcopia.com", "source": "https://github.com/creatorcopia/website", "runs": ["Web"], "tags": ["website", "search engine", "open catalog", "commons"]}
+{"id": "dawn-of-time", "title": "The Dawn of Time", "maker": "Joseph Sack", "kind": "Game", "about": "You start as a caveman, live and die, and wake up in a later age with some of your memories. In development. The code is available, and there is no playable download yet.", "license": "MPL-2.0", "home": "https://creatorcopia.com/#work-dawn", "source": "https://github.com/creatorcopia/dawn-of-time", "version": "in development", "tags": ["reincarnation", "history", "caveman", "role-playing", "unreal engine", "open world"], "help": [
+  {"skill": "Code", "need": "Connect the rebirth system to the 3D game", "more": "The code that judges one life and shapes the next is written, in C++ for Unreal Engine 5.8. It is not hooked up to the Stone Age part yet."},
+  {"skill": "Design", "need": "Design the on-screen display", "more": "Health, warmth and hints use placeholder text and bars. They need a look that fits the Stone Age."},
+  {"skill": "3D", "need": "Make an open forest", "more": "The trees, ferns and branches come from packs that cannot be shared here. Openly licensed ones would let everyone build the game."},
+  {"skill": "Sound", "need": "Record open sounds", "more": "Fire, stone, bark, buffalo and voices. The current sounds are not cleared for sharing."},
+  {"skill": "Testing", "need": "Follow the setup steps and report what breaks", "more": "You need Unreal Engine 5.8 and Visual Studio. The art is not included, so tell us where that stops you."}]},
+{"id": "creatorcopia-website", "title": "The Creatorcopia website", "maker": "Joseph Sack", "kind": "Software", "about": "The code for this site, including this search. Copy it and run your own. The pictures and logo are not included in the license.", "license": "AGPL-3.0-only", "home": "https://creatorcopia.com", "source": "https://github.com/creatorcopia/website", "runs": ["Web"], "tags": ["website", "search engine", "open catalog", "commons"], "help": [
+  {"skill": "Code", "need": "Connect peer-to-peer sharing", "more": "So copies of a work can live on many computers and nobody can take the last one down."},
+  {"skill": "Translation", "need": "Put the site in another language", "more": "Everything is in English only today. Pick any language you speak well."},
+  {"skill": "Testing", "need": "Try the site with a screen reader", "more": "Tell us what is confusing, silent or hard to reach."},
+  {"skill": "Writing", "need": "Write a guide for leaving another app", "more": "There are 30 so far. Pick a paid app you left, and say what you use now and what you gave up."}]}
 ]}
