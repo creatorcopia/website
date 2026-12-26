@@ -252,12 +252,14 @@
     {
      "id": "thunderbird",
      "good": "Several accounts in one place, a calendar, strong search and filters that sort mail for you.",
-     "miss": "Support for Microsoft Exchange work accounts started with email. Check whether calendar and contacts work for yours before you switch."
+     "miss": "Support for Microsoft Exchange work accounts started with email. Check whether calendar and contacts work for yours before you switch.",
+     "host": "The app runs on your device. Your email still lives with your email provider, such as Gmail."
     },
     {
      "id": "evolution",
      "good": "People on Linux who want something that looks and works like classic Outlook.",
-     "miss": "Linux only. Exchange needs an add-on."
+     "miss": "Linux only. Exchange needs an add-on.",
+     "host": "The app runs on your device. Your email still lives with your email provider, such as Gmail."
     }
    ],
    "move": "If your mail lives with a provider such as Gmail, add the account and your messages appear. Mail saved only in a PST file on your computer takes extra steps to bring over.",
@@ -284,7 +286,8 @@
     {
      "id": "joplin",
      "good": "Typed notes, checklists, notebooks and web pages, synced across phone and computer.",
-     "miss": "Notes are laid out as text. You cannot place things anywhere on the page as in OneNote."
+     "miss": "Notes are laid out as text. You cannot place things anywhere on the page as in OneNote.",
+     "host": "The app runs on your device. To sync, you can use storage you already have or pay for Joplin Cloud, which is run by the company behind Joplin."
     }
    ],
    "move": "Export the notebooks you care about to PDF first. PDFs open in both programs. Moving editable notes across takes more work, so start new notes in the new place.",
@@ -303,7 +306,8 @@
     {
      "id": "joplin",
      "good": "Notebooks, tags, attachments, a web clipper and optional encryption when you sync.",
-     "miss": "You choose where notes sync, so setup takes a few more minutes."
+     "miss": "You choose where notes sync, so setup takes a few more minutes.",
+     "host": "The app runs on your device. To sync, you can use storage you already have or pay for Joplin Cloud, which is run by the company behind Joplin."
     },
     {
      "id": "zim",
@@ -415,17 +419,20 @@
     {
      "id": "syncthing",
      "good": "Keeping folders matched between your devices with no company in the middle and no storage bill.",
-     "miss": "Two devices have to be on at the same time to sync. There are no simple sharing links."
+     "miss": "Two devices have to be on at the same time to sync. There are no simple sharing links.",
+     "host": "Your own devices do the work. Volunteer-run servers help them find each other. There is no account and no bill."
     },
     {
      "id": "nextcloud",
      "good": "Files, sharing links, calendar and contacts, with phone apps.",
-     "miss": "You need your own server or a hosting provider, and a provider may charge."
+     "miss": "You need your own server or a hosting provider, and a provider may charge.",
+     "host": "Someone has to run the server. You can do it yourself, or use a hosting company, which may charge a monthly fee. If you leave a host, you can move your files to another one."
     },
     {
      "id": "onionshare",
      "good": "Sending a file straight to one person without uploading it to a company.",
-     "miss": "It is for one-time sending, not storage."
+     "miss": "It is for one-time sending, not storage.",
+     "host": "Your own computer sends the file, through the volunteer-run Tor network. There is no account and no bill."
     }
    ],
    "move": "Download everything from Dropbox to a folder on your computer, then point the new program at that folder. Keep Dropbox until you have checked that all of it arrived. Syncing is not a backup, so keep a separate copy of what matters.",
@@ -446,7 +453,8 @@
     {
      "id": "keepassxc",
      "good": "Storing and creating passwords, filling them into your browser, and storing two-step codes.",
-     "miss": "Nothing syncs by itself, and it has no phone app of its own. Phones need a compatible KeePass app."
+     "miss": "Nothing syncs by itself, and it has no phone app of its own. Phones need a compatible KeePass app.",
+     "host": "You do. The file stays wherever you keep it, with no account and no bill."
     }
    ],
    "move": "Export your vault from LastPass as a CSV file and import it into KeePassXC. That CSV is not locked, so delete it as soon as you have checked the import. Write your master password down and keep it somewhere safe, because nobody can reset it for you.",
@@ -468,12 +476,14 @@
     {
      "id": "jitsi-meet",
      "good": "Group calls in a web browser, screen sharing and chat. Guests do not need an account.",
-     "miss": "On the free public site, the person starting the call signs in with a Google, GitHub or Facebook account. Running your own server avoids that."
+     "miss": "On the free public site, the person starting the call signs in with a Google, GitHub or Facebook account. Running your own server avoids that.",
+     "host": "The free public site is run by a company called 8x8. Because the code is open, others run their own servers, and you can too."
     },
     {
      "id": "jami",
      "good": "Private calls and messages that go between people's devices.",
-     "miss": "Everyone has to install it, and big groups are harder."
+     "miss": "Everyone has to install it, and big groups are harder.",
+     "host": "No company server handles your calls. There is no bill."
     }
    ],
    "move": "Nothing to move. Send a Jitsi link in place of a Zoom link for your next small meeting and see how it goes.",
@@ -592,7 +602,8 @@
     {
      "id": "ardour",
      "good": "Multitrack recording, mixing, automation and plugins.",
-     "miss": "The code is free, but the project asks for a payment for its ready-made downloads. Many Linux systems include it at no charge."
+     "miss": "The code is free, but the project asks for a payment for its ready-made downloads. Many Linux systems include it at no charge.",
+     "host": "It runs on your own computer. The one cost is the payment asked for the ready-made download."
     },
     {
      "id": "audacity",
@@ -739,7 +750,8 @@
     {
      "id": "firefox",
      "good": "Everyday browsing on phones and computers, strong ad-blocking add-ons, and sync between devices.",
-     "miss": "A few sites are only tested in Chrome and may act up."
+     "miss": "A few sites are only tested in Chrome and may act up.",
+     "host": "The browser runs on your device. Syncing between devices is optional and uses a free Mozilla account."
     },
     {
      "id": "qutebrowser",
@@ -766,7 +778,8 @@
     {
      "id": "peertube",
      "good": "Hosting your own videos, with your own rules, no ads pushed on viewers and no single owner.",
-     "miss": "Far fewer viewers, no built-in ad income, and you need to join a site that accepts you or run one."
+     "miss": "Far fewer viewers, no built-in ad income, and you need to join a site that accepts you or run one.",
+     "host": "Each site is run by a person or group with its own rules and storage limits. Some ask for donations. Running your own means paying for a server and storage."
     }
    ],
    "move": "Keep your YouTube channel and add PeerTube next to it. PeerTube can import videos from a YouTube channel on sites that turn that feature on.",
@@ -789,7 +802,8 @@
     {
      "id": "mastodon",
      "good": "Following people in the order they post, with no ads, and moving to another server without losing your followers.",
-     "miss": "Fewer celebrities and brands. You have to choose a server first, and old posts do not move with you."
+     "miss": "Fewer celebrities and brands. You have to choose a server first, and old posts do not move with you.",
+     "host": "Each server is run by a person or group, often on donations. If yours closes or changes, you can move your followers to another one."
     }
    ],
    "move": "Pick a server whose rules you like, set up your profile, and put your new address in your old bio so people can find you.",
