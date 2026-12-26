@@ -22,6 +22,8 @@ Open `index.html` in a browser. There is nothing to install or build. Search nee
 
 - `index.html`: the whole site. Colors and fonts are set at the top under "BRAND SETTINGS".
 - `catalog/`: the open catalog that the search reads. `works.json` holds works shared through Creatorcopia. `open-software.json` links to free software made by others.
+- `free-alternative-to/`, `start.html` and `sitemap.xml`: written by `node tools/build-pages.mjs`. Edit `catalog/alternatives.json`, not the pages.
+- `search-box.js`: the search box other websites can add with one line
 - `RECORD.md`: the format for one work, on one page
 - `tools/check.mjs`: checks the catalog files. Run `node tools/check.mjs`.
 - `img/`: the 3D scenes and the picture shown when a link is shared
