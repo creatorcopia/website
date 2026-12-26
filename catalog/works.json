@@ -1,0 +1,8 @@
+{"format": 1,
+"name": "Creatorcopia works",
+"updated": "2026-12-25",
+"note": "Works shared through Creatorcopia by the people who made them.",
+"works": [
+{"id": "dawn-of-time", "title": "The Dawn of Time", "maker": "Joseph Sack", "kind": "Game", "about": "You start as a caveman, live and die, and wake up in a later age with some of your memories. In development. The code is available, and there is no playable download yet.", "license": "MPL-2.0", "home": "https://creatorcopia.com/#work-dawn", "source": "https://github.com/creatorcopia/dawn-of-time", "version": "in development", "tags": ["reincarnation", "history", "caveman", "role-playing", "unreal engine", "open world"]},
+{"id": "creatorcopia-website", "title": "The Creatorcopia website", "maker": "Joseph Sack", "kind": "Software", "about": "The code for this site, including this search. Copy it and run your own. The pictures and logo are not included in the license.", "license": "AGPL-3.0-only", "home": "https://creatorcopia.com", "source": "https://github.com/creatorcopia/website", "runs": ["Web"], "tags": ["website", "search engine", "open catalog", "commons"]}
+]}
