@@ -30,12 +30,29 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 .top{position:sticky;top:0;z-index:20;background:rgb(6 28 38/.94);height:68px;margin-bottom:-68px;transition:background .3s}.top.clear{background:linear-gradient(rgb(5 24 32/.78),rgb(5 24 32/0))}
 .top .wrap{display:flex;align-items:center;gap:26px;height:68px}.logo{display:flex;align-items:center;gap:11px;font:600 20px var(--display);letter-spacing:-.03em;text-decoration:none}
 .soon{position:fixed;z-index:25;left:0;right:0;bottom:0;background:#f6efe9;color:#08222d;font-size:15px;text-align:center;padding:9px 18px}footer{padding-bottom:110px!important}#toast{bottom:64px!important}.logo img{width:auto;height:36px}.top nav{display:flex;gap:4px;margin-left:auto}.top nav a{padding:11px 13px;text-decoration:none;border-radius:6px;white-space:nowrap}.top nav a:hover{background:rgb(255 255 255/.1)}.top nav a[aria-current]{color:var(--glow)}.top .btn{min-height:44px;padding:0 18px;font-size:16px}
-@media(max-width:820px){.top{height:104px;margin-bottom:-104px}.top .wrap{flex-wrap:wrap;height:104px;gap:0 12px;align-content:center}.top .btn{margin-left:auto}.top nav{order:3;width:calc(100% + 20px);margin:2px -10px 0;justify-content:space-between}.top nav a{padding:10px;font-size:15px}.top nav a:first-child{display:none}}
+@media(max-width:820px){.top{height:104px;margin-bottom:-104px}.top .wrap{flex-wrap:wrap;height:104px;gap:0 12px;align-content:center}.top .btn{margin-left:auto}.top nav{order:3;width:calc(100% + 20px);margin:2px -10px 0;justify-content:space-between}.top nav a{padding:10px 6px;font-size:14px}.top nav a:first-child{display:none}}
 </style>
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#library">Library</a><a href="#updates">Updates</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#search">Search</a><a href="#library">Library</a><a href="#updates">Updates</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators shown are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
+<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators in the library are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
+<!-- ============ SEARCH ============ -->
+<section data-view="search" hidden>
+<style>
+.sr{padding-top:clamp(120px,11vw,168px);padding-bottom:clamp(64px,8vw,120px);max-width:920px;min-height:92vh}.sr h2{margin-bottom:12px}.sr .find{margin-top:28px}.sr .find input{background:var(--panel);border-color:var(--line)}
+.sr .cnt{color:var(--soft);margin:22px 0 4px}.sr ol{list-style:none;margin:0;padding:0}.hit{padding:24px 0;border-top:1px solid var(--line)}.hit h3{font-size:23px;line-height:1.2}.hit h3 a{text-decoration-color:var(--glow);text-underline-offset:4px;text-decoration-thickness:1px}.hit h3 a:hover{color:var(--glow)}
+.hit p{margin-top:7px;max-width:68ch}.hit .m{color:var(--soft);font-size:15.5px}.hit .m b{color:var(--glow);font-weight:600}.hit .m a{color:var(--text)}
+.else{margin-top:34px;padding:24px 26px;border-radius:10px;background:var(--panel)}.else h3{margin-bottom:6px}.else p{color:var(--soft)}.else div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.else .btn{min-height:46px;padding:0 18px;font-size:16px}
+.sr .fine{color:var(--soft);font-size:15px;margin-top:28px;max-width:72ch}
+@media(max-width:480px){.find .btn{padding:0 16px}}
+</style>
+<div class="wrap sr"><h2>Search the open side of the web</h2><p class="lead">Free and open software, games and creative work. Sorted by how well it matches your words. Nobody can pay to be higher.</p>
+<form class="find" data-go role="search"><input type="search" id="sq" aria-label="Search for free and open works" placeholder="Name an app you pay for, or what you want to do"><button class="btn">Search</button></form>
+<p class="cnt" id="scnt" role="status"></p><ol id="sres"></ol><button class="btn alt" id="smore" hidden>Show more</button>
+<div class="else" id="selse" hidden><h3>Not here? Keep looking</h3><p>These open another search engine and send it your words. Marginalia and Mwmbl are independent and open source.</p><div id="sel"></div></div>
+<p class="fine">Your search runs on your own device, so your words are not sent to us. Creatorcopia works are marked. Everything else links to software made and hosted by other people, which we have not tested. Listings come mostly from the public Ubuntu software catalog, so some of these run only on Linux. <a href="catalog/open-software.json" download>Take a copy of the whole catalog</a> or <a href="https://github.com/creatorcopia/website/blob/main/RECORD.md" target="_blank" rel="noopener">add your work</a>.</p></div>
+</section>
+
 <!-- ============ HOME ============ -->
 <section data-view="home">
 <style>
@@ -43,11 +60,12 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 .hero picture,.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero picture{inset:auto 0 0;height:53.4vw;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%);animation:push 26s ease-out both;transform-origin:50% 66%}
 @keyframes push{from{transform:scale(1.13)}to{transform:none}}
 .hero img{object-position:50% 100%}.hero .wrap{position:relative;padding-top:104px;width:100%}.in{position:absolute;left:50%;transform:translateX(-50%);top:calc(232px + 10.4vw);width:23em}
+.find{display:flex;gap:10px;width:100%}.find input{flex:1;min-width:0;min-height:60px;background:rgb(5 24 32/.82);border:1px solid rgb(255 255 255/.5);font-size:18px}.find .btn{min-height:60px}.hero .find{position:relative;z-index:2;max-width:620px;margin:22px auto 0}
 .hero h1{font-size:clamp(38px,5.6vw,82px);font-weight:600;line-height:1.02;max-width:14em;margin:0 auto;text-shadow:0 2px 40px rgb(6 40 56/.55)}.hero p{font-size:clamp(18px,1.6vw,21px);margin:0 auto 24px;text-wrap:balance;text-shadow:0 1px 18px rgb(6 40 56/.9)}.hero .acts{justify-content:center}
 @media(max-width:1100px){.hero{height:900px}.hero picture{height:64%}.hero .wrap{padding-top:124px}.in{position:static;transform:none;width:auto;max-width:34em;margin:18px auto 0}}
 </style>
 <div class="hero" id="hero"><picture><img src="img/hero.jpg" alt="A person on a narrow pier facing a sea of glowing glass towers joined by arcs of light, with a vast luminous ring on the horizon"></picture><canvas id="motes" aria-hidden="true"></canvas>
-<div class="wrap"><h1>Everything here is yours to build on</h1><div class="in"><p>Creatorcopia is a free library of things people make and share: software, games, film, music, machines and ideas. Take a copy, change it, and share what you make. Nothing here is for sale.</p><div class="acts"><a class="btn" href="#library">Enter the library</a><a class="btn alt" href="#contribute">Contribute</a></div></div></div></div>
+<div class="wrap"><h1>Everything here is yours to build on</h1><form class="find" data-go role="search"><input type="search" placeholder="Try photoshop or zoom" aria-label="Search for free and open works"><button class="btn">Search</button></form><div class="in"><p>Creatorcopia is a free library of things people make and share: software, games, film, music, machines and ideas. Take a copy, change it, and share what you make. Nothing here is for sale.</p><div class="acts"><a class="btn" href="#library">Enter the library</a><a class="btn alt" href="#contribute">Contribute</a></div></div></div></div>
 
 <style>
 .feed .head{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap}.feed ol{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;gap:20px}
@@ -195,6 +213,31 @@ const get=id=>works.find(w=>w.id===id),src=w=>w.img||`img/${w.id}.jpg`,lic=k=>k=
 const card=w=>`<a class="card" href="#work-${w.id}"><figure><img src="${src(w)}" alt="" loading="lazy"></figure><b>${esc(w.t)}</b><span>${w.k} by ${esc(w.by)}</span></a>`;
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3800)};
 
+/* ---- search: loads the open catalog once, then every search runs in this browser ---- */
+const SW={}; 'a an and or the of for to in on with is are my me i it app apps application program software tool tools free open source alternative alternatives like similar instead replacement replace best that how do can want need make'.split(' ').forEach(w=>SW[w]=1);
+const SY={movie:'video',movies:'video',film:'video',photos:'photo',picture:'photo',pictures:'photo',image:'photo',images:'photo',song:'music',songs:'music',docs:'document',doc:'document',spreadsheets:'spreadsheet',mail:'email',browser:'web',passwords:'password',drawing:'draw',paint:'draw',painting:'draw',games:'game',racing:'race',race:'racing',meeting:'call',cad:'3d',budget:'finance',money:'finance',accounting:'finance',coding:'development',programming:'development',code:'development',ebook:'book',ebooks:'book',torrent:'bittorrent',notes:'note',maps:'map',presentation:'slides',slides:'presentation'};
+const tok=t=>t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').match(/[\p{L}\p{N}]+/gu)||[];
+const FW=[['title',9,'its name'],['similar',8,'what it is similar to'],['tags',3,'its topics'],['about',2.5,'its description'],['maker',4,'its maker'],['kind',2,'its kind']];
+/* typing, typed and types all count as type */
+const stem=w=>{if(w.length<5)return w.replace(/e$/,'');for(const x of['ing','ers','ors','ed','es','er','or','s','e'])if(w.endsWith(x)&&!w.endsWith('ss')&&w.length-x.length>2)return w.slice(0,-x.length);return w},toks=t=>tok(t).map(stem);
+let cat=null,shown=20;const loadCat=()=>cat??=Promise.all(['works','open-software'].map((f,i)=>fetch(`catalog/${f}.json`).then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>j.works.map(w=>({w,own:!i,f:FW.map(([k])=>toks([].concat(w[k]||[]).join(' ')))}))))).then(a=>{const d=a.flat(),df={};d.forEach(e=>new Set(e.f.flat()).forEach(t=>df[t]=(df[t]||0)+1));return{d,df}}).catch(e=>{cat=null;throw e});
+/* one letter wrong, missing, extra or swapped */
+const near1=(a,b)=>{if(a[0]!==b[0]||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))};
+const hit1=(q,t)=>q===t?1:q.length>2&&t.startsWith(q)?.7:q.length>4&&t.length>4&&near1(q,t)?.45:0;
+const find=(c,text)=>{const all=tok(text);let q=all.filter(w=>!SW[w]);if(!q.length)q=all;q=[...new Set(q)];const joined=q.length>1?q.join(''):'',N=c.d.length,out=[];
+for(const e of c.d){let sum=0,got=0;const why=new Set;q.forEach(w=>{let best=0,bf=-1;const v=[[stem(w),1]];if(SY[w])v.push([stem(SY[w]),.6]);for(const[x,k]of v)e.f.forEach((F,i)=>{for(const t of F){const h=hit1(x,t)*k;if(h){const sc=h*FW[i][1]*Math.log(1+N/(c.df[t]||1));if(sc>best){best=sc;bf=i}}}});if(best){sum+=best;got++;why.add(bf)}});
+if(joined){const T=tok(e.w.title).join(''),S=[].concat(e.w.similar||[]).map(x=>tok(x).join(''));if(T===joined||S.includes(joined)){sum+=60;got=q.length;why.add(T===joined?0:1)}}
+if(got){const T=tok(e.w.title).join(' '),Q=q.join(' ');if(T===Q)sum+=40;if([].concat(e.w.similar||[]).some(x=>tok(x).join(' ')===Q))sum+=25;if((e.w.tags||[]).some(x=>toks(x).join(' ')===q.map(stem).join(' ')))sum+=18;out.push({e,s:sum*(got/q.length)**2,why:[...why]})}}
+out.sort((a,b)=>b.s-a.s||a.e.w.title.localeCompare(b.e.w.title));const top=out[0]?.s||0;return out.filter(o=>o.s>=top*.22)};
+const safe=u=>/^https?:\/\//.test(u||'')?esc(u):'#search';
+const EL=[['Marginalia','https://marginalia-search.com/search?query='],['Mwmbl','https://mwmbl.org/?q='],['DuckDuckGo','https://duckduckgo.com/?q='],['Google','https://www.google.com/search?q=']];
+const row=({e:{w,own},why})=>{const out=u=>/^https:\/\/creatorcopia\.com\/#/.test(u)?`href="${esc(u.slice(24))}"`:`href="${safe(u)}" target="_blank" rel="noopener noreferrer"`;
+return `<li class="hit"><h3><a ${out(w.home)}>${esc(w.title)}</a></h3><p>${esc(w.about)}</p><p class="m">${own?'<b>On Creatorcopia</b> · ':''}${esc(w.kind)}${w.maker?` by ${esc(w.maker)}`:''} · ${w.runs?`${esc(w.runs.join(', '))} · `:''}${esc(w.license)}${w.source?` · <a href="${safe(w.source)}" target="_blank" rel="noopener noreferrer">Source code</a>`:''}</p>${w.similar?`<p class="m">Similar to ${esc(w.similar.join(', '))}</p>`:''}<p class="m">Matched on ${why.map(i=>FW[i][2]).join(' and ')}</p></li>`};
+let sn=0;const runS=async raw=>{const me=++sn,q=raw.trim().slice(0,120);document.querySelectorAll('[data-go] input').forEach(i=>i.value=q);$('sres').innerHTML='';$('smore').hidden=true;$('selse').hidden=!q;if(!q){$('scnt').textContent='';loadCat().then(c=>{if(me===sn)$('scnt').textContent=`${c.d.length} open works listed so far.`}).catch(()=>{});return}
+$('sel').innerHTML=EL.map(([n,u])=>`<a class="btn alt" href="${u}${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('');$('scnt').textContent='Searching';
+try{const c=await loadCat();if(me!==sn)return;const l=find(c,q);$('scnt').textContent=l.length?`${l.length} ${l.length===1?'match':'matches'} for \u201c${q}\u201d`:`Nothing here for \u201c${q}\u201d yet. This catalog is new and small.`;const draw=()=>{$('sres').innerHTML=l.slice(0,shown).map(row).join('');$('smore').hidden=l.length<=shown};shown=20;draw();$('smore').onclick=()=>{shown+=20;draw()}}catch{if(me===sn)$('scnt').textContent="The catalog didn't load. Check your connection and search again."}};
+document.querySelectorAll('[data-go]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const q=f.querySelector('input').value.trim(),h='#search'+(q?'/'+encodeURIComponent(q):'');if(location.hash===h)runS(q);else location.hash=h});
+
 /* ---- home: drifting motes of light over the hero ---- */
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
 const M=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random()*1.7,v:.012+Math.random()*.03,p:Math.random()*6}));let mx,mw=0,mh=0;
@@ -246,7 +289,7 @@ $('addup').href='https://github.com/creatorcopia/website/issues/new?title='+enco
 $('mine').innerHTML=['city','pins','planet'].map(get).map(card).join('');$('exp').onclick=()=>{const l=[['p1','identity'],['p2','work'],['p3','audience']].filter(([i])=>$(i).checked).map(x=>x[1]);$('expm').textContent=l.length?`Ready to pack: ${l.join(', ')}. Connect your export service here.`:'Pick at least one thing to take.'};
 /* pages */
 const bar=()=>$('top').classList.toggle('clear',scrollY<60);addEventListener('scroll',bar,{passive:true});
-const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('work')?'work':h==='lineage'||h==='updates'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'||h==='updates'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else if(h==='updates')$('updates').scrollIntoView();else scrollTo(0,0);bar()};
+const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('search')?'search':h.startsWith('work')?'work':h==='lineage'||h==='updates'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();if(v==='search'){let q='';try{q=decodeURIComponent(h.slice(7))}catch{}runS(q)}document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'||h==='updates'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else if(h==='updates')$('updates').scrollIntoView();else scrollTo(0,0);bar()};
 addEventListener('hashchange',go);lib();pv();go();lw=innerWidth;
 }
 </script>
