@@ -1,7 +1,7 @@
 // Checks the catalog files against RECORD.md. Run: node tools/check.mjs
 import {readFileSync} from 'node:fs';
 const KINDS=['Software','Game','Film','Music','Hardware','Art','Writing'],RUNS=['Windows','Mac','Linux','Android','iPhone','Web'];
-const KNOWN=['id','title','maker','kind','about','license','home','source','version','runs','similar','tags','from','files','key','sig'];
+const KNOWN=['id','title','maker','kind','about','license','home','source','version','runs','similar','tags','from','files','help','key','sig'],SKILLS=['Code','Design','Art','3D','Sound','Writing','Translation','Testing'];
 const url=u=>{try{return ['http:','https:'].includes(new URL(u).protocol)}catch{return false}};
 let bad=0;
 for(const name of ['works','open-software']){
@@ -22,6 +22,8 @@ for(const name of ['works','open-software']){
     if((w.runs||[]).some(x=>!RUNS.includes(x)))say(w,'runs has a name that is not on the list');
     if((w.tags||[]).length>14)say(w,'more than 14 tags');
     for(const f of w.files||[])if(!(url(f.url)||/^magnet:\?/.test(f.magnet||''))||!/^[0-9a-f]{64}$/.test(f.sha256||''))say(w,'each file needs a url or magnet link and a sha256');
+    if(w.help!==undefined&&!Array.isArray(w.help))say(w,'help must be a list');
+    else for(const h of w.help||[]){if(!SKILLS.includes(h.skill))say(w,'help has a skill that is not on the list');if(typeof h.need!=='string'||!h.need.trim()||h.need.length>80)say(w,'each help line needs a need, up to 80 characters');if(h.more!==undefined&&(typeof h.more!=='string'||h.more.length>200))say(w,'more is text up to 200 characters')}
     for(const k of Object.keys(w))if(!KNOWN.includes(k))console.warn(`${name}.json, ${w.id}: "${k}" is not in the format`);
   }
   console.log(`${name}.json: ${c.works.length} records`);
