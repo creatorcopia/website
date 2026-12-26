@@ -22,7 +22,7 @@ One work, one record. It says what the work is, what you can do with it and wher
 | `title` | yes | The name people know it by |
 | `kind` | yes | Software, Game, Film, Music, Hardware, Art or Writing |
 | `about` | yes | One or two plain sentences, up to 300 characters |
-| `license` | yes | The license's [SPDX name](https://spdx.org/licenses/), such as `AGPL-3.0-or-later` |
+| `license` | yes | The license's [SPDX name](https://spdx.org/licenses/), such as `AGPL-3.0-or-later`. If parts have different licenses, put the main one first and join them with `AND`: `AGPL-3.0-only AND CC-BY-SA-4.0`. |
 | `home` | yes | Web address where people can learn about it or get it |
 | `maker` | for your own work | The name you want credited |
 | `source` | software and games | Web address of the source code |
@@ -58,6 +58,7 @@ If `source` is a GitHub address, "Offer to help" opens a new issue there. Take a
 - You made it, or it is openly licensed.
 - It is free to take: no price, paywall, subscription, paid upgrade or ads.
 - Software and games use the AGPL, or the MPL when the AGPL can't work. Films, music, art and writing use CC BY-SA. Hardware uses CERN-OHL-S.
+- Each part gets the license made for it. A game's code goes under the AGPL and its art and music under CC BY-SA. Don't offer the same part under both, and say in the project's README which license covers which files.
 - While a work is listed, every new version its maker releases is open too. This covers that work, not the maker's other projects.
 - A maker can take a work off the list at any time. After that, their new versions are up to them. Copies already shared stay open, and so does anything other people added.
 - If a listed work gets a closed version, the listing comes down.

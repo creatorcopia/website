@@ -11,6 +11,7 @@ Creatorcopia is non-commercial. Nothing on it is for sale. That is a rule for th
 - Everything is free to take. No prices, paywalls, subscriptions, paid upgrades or ads, from anyone.
 - Software and games come with their code under the AGPL, or the MPL when the AGPL can't work with what they are built on, such as Unreal Engine.
 - Films, music, art and writing use CC BY-SA. Hardware uses CERN-OHL-S.
+- A work with several parts uses one license for each part, such as AGPL for a game's code and CC BY-SA for its art and music.
 - Anyone can take a work and use it anywhere. If they share or sell their version, the work they took from here has to stay open, with their changes to it.
 - While a work is listed here, its maker keeps new versions of it open. A maker who wants to close a later version takes the work off the list first. Copies already shared stay open.
 - People share only what they made, or what is openly licensed.
