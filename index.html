@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#search">Search</a><a href="#library">Library</a><a href="#help">Help build</a><a href="#updates">Updates</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators in the library are samples. Sign-in, downloads and peer-to-peer sharing are not connected yet.</p>
+<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators in the library are samples. Downloads and peer-to-peer sharing are not connected yet.</p>
 <!-- ============ SEARCH ============ -->
 <section data-view="search" hidden>
 <style>
@@ -196,14 +196,23 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 <!-- ============ CREATOR ============ -->
 <section data-view="creator" hidden>
 <style>
-#signin{padding:clamp(120px,12vw,170px) 0 26px}#signin>.wrap:first-child{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center;justify-content:space-between}#si-t{font-size:clamp(28px,3.4vw,44px)}#si-m{margin-top:12px;color:var(--glow)}#signin .acts{align-items:center}#si-btn div{color:var(--soft)!important;font-size:16px!important}#si-btn div button{color:var(--glow)!important}#signin .eg{color:var(--soft);margin-top:44px}
+/* account */
+.a-ac{padding-top:clamp(120px,11vw,160px);padding-bottom:clamp(40px,5vw,70px)}.a-ac .a-in{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center;justify-content:space-between}.a-ac .a-say{margin-top:14px;color:var(--glow);min-height:1.5em}.a-ac .a-eg{color:var(--soft);margin-top:36px}
+.a-who{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px 34px;align-items:start}.a-who .a-pic{width:148px;height:148px;border-radius:50%;overflow:hidden;background:var(--panel);display:grid;place-items:center;font:500 58px var(--display);color:var(--glow)}.a-who h2{font-size:clamp(32px,4vw,54px);overflow-wrap:anywhere}.a-who .a-bio{white-space:pre-line;overflow-wrap:anywhere}.a-who .a-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;color:var(--soft)}.a-who .a-meta a{color:var(--glow);overflow-wrap:anywhere}.a-who .acts{margin-top:24px}
+.a-sec{border-top:1px solid var(--line);margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,42px)}.a-sec>.a-hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}.a-sec h3{font-size:28px}
+.a-wks{list-style:none;margin:0;padding:0}.a-wks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 30px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}.a-wks li:first-child{border-top:0}.a-wks h4{margin:0;font:500 22px/1.2 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}.a-wks h4 a{text-decoration-color:var(--glow);text-underline-offset:4px;text-decoration-thickness:1px}.a-wks p{margin-top:7px;max-width:68ch;overflow-wrap:anywhere}.a-wks .a-m{color:var(--soft);font-size:15.5px}
+.a-ac .btn.a-sm{min-height:44px;padding:0 18px;font-size:16px}.a-ac .btn[disabled]{opacity:.6;cursor:default}
+.a-fm{display:grid;gap:20px;max-width:680px;margin-top:26px;padding:clamp(20px,3vw,34px);background:var(--panel);border-radius:10px}.a-fm label,.a-fm .a-f{display:grid;gap:7px;font-weight:600}.a-fm small{font-weight:400;font-size:15px;color:var(--soft)}.a-fm input:not([type=checkbox]),.a-fm select,.a-fm textarea{width:100%;font:17px var(--body);color:var(--text);background:var(--deep);border:1px solid #57808f;border-radius:6px;padding:13px 14px;min-height:50px}.a-fm textarea{min-height:110px;resize:vertical}.a-ck{display:grid!important;grid-template-columns:24px 1fr;gap:12px!important;font-weight:400!important;align-items:start}.a-ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ember)}.a-fm .a-say{margin:0}
+@media(max-width:560px){.a-who{grid-template-columns:1fr}.a-who .a-pic{width:108px;height:108px;font-size:42px}.a-wks li{grid-template-columns:1fr}}
 .pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0}.pack label{display:grid;grid-template-columns:26px 1fr;align-content:start;gap:4px 14px;padding:24px;border:1px solid #2a130b;border-radius:8px;cursor:pointer}.pack b{font:600 22px var(--display);letter-spacing:-.03em}.pack span{grid-column:2}.go{background:var(--sand);color:#2a130b}.go .lead{color:#4d291b}.go .btn{background:#2a130b;color:#fff;border-color:#2a130b}@media(max-width:820px){.pack{grid-template-columns:1fr}}
 </style>
-<div id="signin" hidden><div class="wrap"><div><h2 id="si-t">Sign in with VeriLink</h2><p class="lead" id="si-p"></p><p id="si-m" role="status"></p></div><div class="acts"><div id="si-btn"></div><button class="btn alt" id="si-take" hidden>Download my identity</button></div></div><p class="wrap eg">Below is a sample page, to show what yours could become.</p></div>
-<div class="bann"><img src="img/pins.jpg" alt=""><div class="wrap"><h2>Mara Okafor</h2><p class="lead">Builds quiet cities and loud records. Happy for you to take either one apart.</p></div></div>
+<div id="acct"></div>
+<div id="eg"><div class="bann"><img src="img/pins.jpg" alt=""><div class="wrap"><h2>Mara Okafor</h2><p class="lead">Builds quiet cities and loud records. Happy for you to take either one apart.</p></div></div>
 <div class="wrap" style="padding-top:44px"><h3 style="font-size:28px;margin-bottom:26px">Mara's work, and what grew from it</h3><div class="grid" id="mine"></div></div>
 <div class="band go"><div class="wrap"><h2>Pack up and go</h2><p class="lead">Pick what to take. The export runs without anyone at Creatorcopia approving it.</p><div class="pack"><label><input type="checkbox" id="p1" checked><b>Identity</b><span>Profile and sign-in link, on OpenID Connect</span></label><label><input type="checkbox" id="p2" checked><b>Work</b><span>Original files, with lineage as JSON</span></label><label><input type="checkbox" id="p3" checked><b>Audience</b><span>People who follow you, as a CSV</span></label></div><button class="btn" id="exp">Export my things</button><p id="expm" role="status" style="margin-top:16px"></p></div></div>
+</div>
 </section>
+<section data-view="maker" hidden><div id="maker"></div></section>
 </main>
 
 <style>
@@ -328,10 +337,10 @@ $('addup').href='https://github.com/creatorcopia/website/issues/new?title='+enco
 $('mine').innerHTML=['city','pins','planet'].map(get).map(card).join('');$('exp').onclick=()=>{const l=[['p1','identity'],['p2','work'],['p3','audience']].filter(([i])=>$(i).checked).map(x=>x[1]);$('expm').textContent=l.length?`Ready to pack: ${l.join(', ')}. Connect your export service here.`:'Pick at least one thing to take.'};
 /* pages */
 const bar=()=>$('top').classList.toggle('clear',scrollY<60);addEventListener('scroll',bar,{passive:true});
-const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('search')?'search':h.startsWith('help')?'help':h.startsWith('work')?'work':h==='lineage'||h==='updates'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();if(v==='help'){let k='';try{k=decodeURIComponent(h.slice(5))}catch{}runH(k)}if(v==='search'){let q='';try{q=decodeURIComponent(h.slice(7))}catch{}runS(q)}document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'||h==='updates'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else if(h==='updates')$('updates').scrollIntoView();else scrollTo(0,0);bar()};
+const go=()=>{const h=location.hash.slice(1)||'home';let v=h.startsWith('search')?'search':h.startsWith('help')?'help':h.startsWith('work')?'work':h.startsWith('maker/')?'maker':h==='lineage'||h==='updates'?'home':h;const s=[...document.querySelectorAll('[data-view]')];if(!s.some(x=>x.dataset.view===v))v='home';if(v==='work')work(h.slice(5)||'city');else $('vid').innerHTML='';s.forEach(x=>x.hidden=x.dataset.view!==v);if(v==='home')size();if(v==='help'){let k='';try{k=decodeURIComponent(h.slice(5))}catch{}runH(k)}if(v==='search'){let q='';try{q=decodeURIComponent(h.slice(7))}catch{}runS(q)}document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+(h==='lineage'||h==='updates'?h:v==='work'?'library':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='lineage')$('how').scrollIntoView();else if(h==='updates')$('updates').scrollIntoView();else scrollTo(0,0);bar()};
 addEventListener('hashchange',go);lib();pv();go();lw=innerWidth;
 }
 </script>
-<script src="signin.js"></script>
+<script src="account.js"></script>
 </body>
 </html>
