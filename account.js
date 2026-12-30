@@ -72,7 +72,7 @@ const draw = () => {
     box.innerHTML = `<div class="wrap a-ac" id="creator-entry">
       <div class="entry-panel">
         <div class="entry-art">
-          <h1>A home for your work.</h1>
+          <h1>A home for <em>your work.</em></h1>
           <p>Share what you make, tell your story and let people follow your next project.</p>
         </div>
         <div class="entry-body">

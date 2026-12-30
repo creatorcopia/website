@@ -24,7 +24,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 :focus-visible{outline:3px solid #7fdcff;outline-offset:3px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<link rel="preload" href="theme.css" as="style"></head>
 <body>
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgb(6 28 38/.94);height:68px;margin-bottom:-68px;transition:background .3s}.top.clear{background:linear-gradient(rgb(5 24 32/.78),rgb(5 24 32/0))}
@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <header class="top" id="top"><div class="wrap"><a class="logo" href="#home" aria-label="Creatorcopia home"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#search">Search</a><a href="#library">Library</a><a href="#help">Help build</a><a href="#updates">Updates</a><a href="#lineage">How it works</a><a href="#creator">Your page</a></nav><a class="btn" href="#contribute">Contribute</a></div></header>
 
-<main><p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators in the library are samples. Downloads and peer-to-peer sharing are not connected yet.</p>
+<main>
 <!-- ============ SEARCH ============ -->
 <section data-view="search" hidden>
 <style>
@@ -79,7 +79,13 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 @media(max-width:1100px){.hero{height:900px}.hero picture{height:64%}.hero .wrap{padding-top:124px}.in{position:static;transform:none;width:auto;max-width:34em;margin:18px auto 0}}
 </style>
 <div class="hero" id="hero"><picture><img src="img/hero.jpg" alt="A person on a narrow pier facing a sea of glowing glass towers joined by arcs of light, with a vast luminous ring on the horizon"></picture><canvas id="motes" aria-hidden="true"></canvas>
-<div class="wrap"><h1>Everything here is yours to build on</h1><form class="find" data-go role="search"><input type="search" placeholder="Try photoshop or zoom" aria-label="Search for free and open works"><button class="btn">Search</button></form><div class="in"><p>Creatorcopia is a free library of things people make and share: software, games, film, music, machines and ideas. Take a copy, change it, and share what you make. Nothing here is for sale.</p><div class="acts"><a class="btn" href="#library">Enter the library</a><a class="btn alt" href="#contribute">Contribute</a></div></div></div></div>
+<div class="wrap">
+<div class="kicker">An open creative library</div>
+<h1>Everything here<br>is yours to<br><em>build on.</em></h1>
+<p>Explore software, games, films, music and more. Take a copy, make it your own and share what you create.</p>
+<form class="find" data-go role="search"><input type="search" placeholder="Search the collection" aria-label="Search for free and open works"><button class="btn">Search</button></form>
+<a class="explore" href="#library">Browse the library <span aria-hidden="true">→</span></a>
+</div></div>
 
 <style>
 .swap{background:var(--deeper)}.swap ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 32px;margin:34px 0 30px}.swap li a{display:block;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font:550 19px var(--display);letter-spacing:-.02em}.swap li a:hover{color:var(--glow);border-color:var(--glow)}
@@ -159,7 +165,7 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:52px;padding:0 17px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--text);font:550 16px var(--body);cursor:pointer}.chips button[aria-pressed=true]{background:var(--text);color:var(--deep);border-color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px;padding-bottom:clamp(64px,8vw,120px)}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}}@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
-<div class="bann"><img src="img/shelf.jpg" alt=""><div class="wrap"><h2>Library</h2><p class="lead">Shuffled on purpose. Nothing is ranked, so nothing gets buried.</p></div></div>
+<div class="bann"><img src="img/shelf.jpg" alt=""><div class="wrap"><h2>Library</h2><p class="lead">Preview collection · Apart from The Dawn of Time, the works and creators shown here are examples.</p></div></div>
 <div class="wrap"><div class="tools"><input type="search" id="q" placeholder="Search titles, makers or ideas" aria-label="Search the library"><div class="chips" id="chips"></div><button class="btn" id="shuf">Shuffle</button></div><div class="grid" id="lib"></div><p class="lead" id="none" style="padding-bottom:100px" hidden>Nothing here matches that yet. You could be the first to add it.</p></div>
 </section>
 
@@ -261,12 +267,14 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 </div>
 </section>
 <section data-view="maker" hidden><div id="maker"></div></section>
+<p class="soon">Early preview. Apart from The Dawn of Time and the community updates, the works and creators in the library are samples. Downloads and peer-to-peer sharing are not connected yet.</p>
 </main>
 
 <style>
 footer{background:var(--deeper);padding-block:clamp(48px,5vw,76px)}footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1.200fr;gap:36px}footer p{color:var(--soft);max-width:36ch;font-size:16px}footer .logo{margin-bottom:14px}footer h3{font-size:16px;letter-spacing:-.01em;margin-bottom:8px}footer nav a{display:block;padding:7px 0;color:var(--soft);text-decoration:none}footer nav a:hover{color:#fff}@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div{grid-column:1/-1}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--deep);padding:14px 22px;border-radius:6px;z-index:30;width:max-content;max-width:calc(100vw - 32px)}
 </style>
+<link rel="stylesheet" href="theme.css">
 <footer><div class="wrap"><div><span class="logo"><img src="logo/mark-on-dark.svg" width="42" height="37" alt="">Creatorcopia</span><p>From the Latin <em>copia</em>: abundance, and the root of the word copy.</p><p style="margin-top:14px">Supported by Subversivetek Inc., a North Carolina nonprofit corporation.</p></div><nav aria-label="Explore"><h3>Explore</h3><a href="#search">Search</a><a href="/free-alternative-to/">Free alternatives</a><a href="#library">Library</a><a href="#lineage">How it works</a><a href="#work">A sample work</a></nav><nav aria-label="Take part"><h3>Take part</h3><a href="#contribute">Contribute</a><a href="#creator">Your page</a></nav><div><h3>Open terms</h3><p>Nothing here is for sale</p><p>Creative work: CC BY-SA</p><p>Software and games: AGPL, or MPL when AGPL can't work</p><p>Hardware: CERN-OHL-S</p><p>This website's code: AGPL</p></div></div></footer>
 <div id="toast" role="status" hidden></div>
 
