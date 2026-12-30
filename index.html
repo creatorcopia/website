@@ -341,6 +341,27 @@ $('sel').innerHTML=EL.map(([n,u])=>`<a class="btn alt" href="${u}${encodeURIComp
 try{const c=await loadCat();if(me!==sn)return;const l=find(c,q),G=await guide(q),H=await helpFor(q);if(me!==sn)return;$('sgd').innerHTML=H+(G?`<a href="/free-alternative-to/${G.slug}"><b>Guide: leaving ${esc(G.name)}</b><span>${esc(G.answer)}</span></a>`:'');$('scnt').textContent=l.length?`${l.length} ${l.length===1?'match':'matches'} for \u201c${q}\u201d`:`Nothing here for \u201c${q}\u201d yet. This catalog is new and small.`;const draw=()=>{$('sres').innerHTML=l.slice(0,shown).map(row).join('');$('smore').hidden=l.length<=shown};shown=20;draw();$('smore').onclick=()=>{shown+=20;draw()}}catch{if(me===sn)$('scnt').textContent="The catalog didn't load. Check your connection and search again."}};
 document.querySelectorAll('[data-go]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const q=f.querySelector('input').value.trim(),h='#search'+(q?'/'+encodeURIComponent(q):'');if(location.hash===h)runS(q);else location.hash=h});
 
+// Let the artwork respond to the pointer without moving the search controls.
+{
+  const hero = document.getElementById('hero');
+  const frame = hero.querySelector('picture');
+  const motion = matchMedia('(min-width:821px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+  const reset = () => {
+    for (const prop of ['--pitch','--yaw','--shine','--view']) frame.style.removeProperty(prop);
+  };
+  hero.addEventListener('pointermove', e => {
+    if (!motion.matches || e.pointerType === 'touch') return;
+    const bounds = hero.getBoundingClientRect();
+    const x = (e.clientX - bounds.left) / bounds.width - .5;
+    const y = (e.clientY - bounds.top) / bounds.height - .5;
+    frame.style.setProperty('--yaw', (x * 12) + 'deg');
+    frame.style.setProperty('--pitch', (-y * 9) + 'deg');
+    frame.style.setProperty('--shine', (26 + x * 35) + '%');
+    frame.style.setProperty('--view', (50 - x * 5) + '%');
+  });
+  hero.addEventListener('pointerleave', reset);
+  motion.addEventListener('change', reset);
+}
 /* ---- home: drifting motes of light over the hero ---- */
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
 const M=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random()*1.7,v:.012+Math.random()*.03,p:Math.random()*6}));let mx,mw=0,mh=0;
