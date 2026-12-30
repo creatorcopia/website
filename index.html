@@ -197,7 +197,55 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 <section data-view="creator" hidden>
 <style>
 /* account */
-.a-ac{padding-top:clamp(120px,11vw,160px);padding-bottom:clamp(40px,5vw,70px)}.a-ac .a-in{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center;justify-content:space-between}.a-ac .a-say{margin-top:14px;color:var(--glow);min-height:1.5em}.a-ac .a-eg{color:var(--soft);margin-top:36px}
+.a-ac{padding-top:clamp(128px,10vw,152px);padding-bottom:64px}
+.a-ac .a-say{margin-top:14px;color:var(--glow);overflow-wrap:anywhere}
+.a-ac .a-say:empty{margin:0}
+#creator-entry{min-height:94svh;display:grid;align-content:center;padding-block:134px 88px;max-width:1210px}
+.entry-panel{display:grid;grid-template-columns:1.08fr 1fr;background:#0d303d;border:1px solid #315361;border-radius:24px;overflow:hidden;box-shadow:0 25px 70px #03111655}
+.entry-art{display:flex;flex-direction:column;justify-content:end;min-height:510px;padding:clamp(28px,4vw,55px);background:linear-gradient(0deg,#051820fa,#051820a8 38%,transparent 70%),url(img/dunes.jpg) 53% center/cover}
+.entry-art h1{font-size:clamp(36px,4.2vw,58px);max-width:10em;line-height:1.06}
+.entry-art p{margin-top:16px;font-size:18px;color:#edf4f6;max-width:35ch}
+.entry-body{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,58px)}
+.entry-body>img{width:54px;height:auto;margin-bottom:25px}
+.entry-body h2{font-size:clamp(29px,2.7vw,38px)}
+.entry-body>p:not(.a-say){margin:14px 0 28px;color:#c0d5dc;font-size:18px}
+#a-in{width:100%;min-height:56px;gap:12px;border-radius:10px;padding:0 12px}
+#a-in::before{content:"";width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='M3 6l9 7 9-7'/%3E%3C/svg%3E") center/contain no-repeat}
+.entry-body small{display:block;text-align:center;color:var(--soft);margin:12px 0 0;font-size:15px}
+.entry-links{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.entry-links a,.entry-links button{font:500 16px var(--body);color:#d6e8ee;background:none;border:0;padding:10px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.entry-links :hover{color:var(--glow)}
+#eg{scroll-margin-top:110px}
+#eg[hidden]{display:none}
+#account-home .a-who{background:linear-gradient(100deg,#0e3442 28%,#0e3442f0 55%,#0e344288),url(img/mesh.jpg) right center/cover;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,52px);grid-template-columns:102px minmax(0,1fr);gap:25px}
+#account-home .a-pic{width:102px;height:102px;border:1px solid #e9c3a7;background:#ffcfaa;color:#42271d;font-size:44px}
+#account-home .a-who h2{font-size:clamp(30px,3.5vw,46px)}
+#account-home .a-meta{color:#e6f1f4}
+#account-home .a-bio{color:#d3e6ed;max-width:45ch}
+#account-home .a-sec{margin-top:32px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);background:#0b2936}
+#account-home .a-wks li:last-child{padding-bottom:0}
+#account-home #a-del{border-color:transparent;color:#ffc4b3}
+#account-home #a-del:hover{background:#552228}
+@media(max-width:820px){
+ #creator-entry{padding-block:132px 108px}
+ .entry-panel{grid-template-columns:1fr;border-radius:18px}
+ .entry-art{min-height:230px;background-image:linear-gradient(90deg,#051820a8,transparent),linear-gradient(0deg,#051820ef,transparent 93%),url(img/dunes.jpg);background-size:cover;background-position:50% 57%}
+ .entry-art h1{font-size:34px;max-width:14em}
+ .entry-art p{font-size:16px;margin-top:10px}
+ .entry-body>img{display:none}
+ .entry-body>p:not(.a-say){font-size:16px;margin-bottom:20px}
+ .entry-links{margin-top:14px;gap:0}
+ #account-home .a-who{grid-template-columns:minmax(0,1fr);background-position:center}
+ #account-home .a-pic{height:76px;width:76px;font-size:34px}
+}
+@media(max-width:480px){
+ .entry-art,.entry-body{padding:23px}
+ .entry-art{min-height:215px}
+ .entry-art h1{font-size:30px}
+ .entry-body h2{font-size:clamp(22px,6.3vw,28px);text-wrap:wrap}
+ .entry-links button,.entry-links a{font-size:15px}
+ #account-home .a-hd{flex-direction:column;align-items:start}
+}
 .a-who{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px 34px;align-items:start}.a-who .a-pic{width:148px;height:148px;border-radius:50%;overflow:hidden;background:var(--panel);display:grid;place-items:center;font:500 58px var(--display);color:var(--glow)}.a-who h2{font-size:clamp(32px,4vw,54px);overflow-wrap:anywhere}.a-who .a-bio{white-space:pre-line;overflow-wrap:anywhere}.a-who .a-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;color:var(--soft)}.a-who .a-meta a{color:var(--glow);overflow-wrap:anywhere}.a-who .acts{margin-top:24px}
 .a-sec{border-top:1px solid var(--line);margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,42px)}.a-sec>.a-hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}.a-sec h3{font-size:28px}
 .a-wks{list-style:none;margin:0;padding:0}.a-wks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 30px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}.a-wks li:first-child{border-top:0}.a-wks h4{margin:0;font:500 22px/1.2 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}.a-wks h4 a{text-decoration-color:var(--glow);text-underline-offset:4px;text-decoration-thickness:1px}.a-wks p{margin-top:7px;max-width:68ch;overflow-wrap:anywhere}.a-wks .a-m{color:var(--soft);font-size:15.5px}
@@ -207,7 +255,7 @@ input[type=text],input[type=search],select,textarea{width:100%;min-height:52px;b
 .pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0}.pack label{display:grid;grid-template-columns:26px 1fr;align-content:start;gap:4px 14px;padding:24px;border:1px solid #2a130b;border-radius:8px;cursor:pointer}.pack b{font:600 22px var(--display);letter-spacing:-.03em}.pack span{grid-column:2}.go{background:var(--sand);color:#2a130b}.go .lead{color:#4d291b}.go .btn{background:#2a130b;color:#fff;border-color:#2a130b}@media(max-width:820px){.pack{grid-template-columns:1fr}}
 </style>
 <div id="acct"></div>
-<div id="eg"><div class="bann"><img src="img/pins.jpg" alt=""><div class="wrap"><h2>Mara Okafor</h2><p class="lead">Builds quiet cities and loud records. Happy for you to take either one apart.</p></div></div>
+<div id="eg" hidden><div class="bann"><img src="img/pins.jpg" alt=""><div class="wrap"><h2>Mara Okafor</h2><p class="lead">Builds quiet cities and loud records. Happy for you to take either one apart.</p></div></div>
 <div class="wrap" style="padding-top:44px"><h3 style="font-size:28px;margin-bottom:26px">Mara's work, and what grew from it</h3><div class="grid" id="mine"></div></div>
 <div class="band go"><div class="wrap"><h2>Pack up and go</h2><p class="lead">Pick what to take. The export runs without anyone at Creatorcopia approving it.</p><div class="pack"><label><input type="checkbox" id="p1" checked><b>Identity</b><span>Profile and sign-in link, on OpenID Connect</span></label><label><input type="checkbox" id="p2" checked><b>Work</b><span>Original files, with lineage as JSON</span></label><label><input type="checkbox" id="p3" checked><b>Audience</b><span>People who follow you, as a CSV</span></label></div><button class="btn" id="exp">Export my things</button><p id="expm" role="status" style="margin-top:16px"></p></div></div>
 </div>

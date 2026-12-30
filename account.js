@@ -29,7 +29,7 @@ const api = async (method, path, data) => {
 const busy = async (b, words, say, job) => {
   if (b.disabled) return;
   const was = b.textContent; b.disabled = true; b.textContent = words; if (say) say.textContent = '';
-  try { await job(); } catch (e) { if (!token && !location.hash.startsWith('#maker/')) return draw(); if (say) say.textContent = e.message; }
+  try { await job(); } catch (e) { if (b.id !== 'a-in' && !token && !location.hash.startsWith('#maker/')) return draw(); if (say) say.textContent = e.message; }
   finally { b.disabled = false; b.textContent = was; }
 };
 
@@ -67,15 +67,40 @@ const save = (name, type, body) => { const a = document.createElement('a'), u = 
 /* ---- your page ---- */
 const load = async () => { if (token) me = await api('GET', '/v1/me'); };
 const draw = () => {
-  eg.hidden = !!me;
+  eg.hidden = true;
   if (!me) {
-    box.innerHTML = `<div class="wrap a-ac"><div class="a-in"><div><h2>Make a page of your own</h2><p class="lead">Sign in with VeriLink to show your work and let people follow you. There is no password. VeriLink emails you a link.</p><p class="a-say" id="a-say" role="status">${esc(note)}</p></div><button class="btn" id="a-in">Sign in with VeriLink</button></div><p class="a-eg">Below is a sample page, to show what yours could become.</p></div>`;
+    box.innerHTML = `<div class="wrap a-ac" id="creator-entry">
+      <div class="entry-panel">
+        <div class="entry-art">
+          <h1>A home for your work.</h1>
+          <p>Share what you make, tell your story and let people follow your next project.</p>
+        </div>
+        <div class="entry-body">
+          <img src="logo/mark-on-dark.svg" alt="">
+          <h2>Sign in to Creatorcopia</h2>
+          <p>VeriLink will email you a link. Open it to create your page or return to one you already have.</p>
+          <button class="btn" id="a-in" aria-describedby="entry-note">Sign in with VeriLink</button>
+          <small id="entry-note">No password needed.</small>
+          <p class="a-say" id="a-say" role="status">${esc(note)}</p>
+        </div>
+      </div>
+      <div class="entry-links"><a href="#library">Browse the library</a>
+        <button type="button" id="sample-page" aria-expanded="false" aria-controls="eg">View a sample page</button>
+      </div>
+    </div>`;
+    const sample = $('sample-page');
+    sample.onclick = () => {
+      eg.hidden = !eg.hidden;
+      sample.setAttribute('aria-expanded', String(!eg.hidden));
+      sample.textContent = eg.hidden ? 'View a sample page' : 'Hide sample page';
+      if (!eg.hidden) { eg.tabIndex = -1; eg.focus({preventScroll:true}); eg.scrollIntoView(); }
+    };
     note = '';
     $('a-in').onclick = e => busy(e.target, 'Opening VeriLink', $('a-say'), () => start('#creator'));
     return;
   }
   const m = me;
-  box.innerHTML = `<div class="wrap a-ac"><div class="a-who">${pic(m)}<div><h2>${esc(m.name)}</h2>${m.bio ? `<p class="lead a-bio">${esc(m.bio)}</p>` : '<p class="lead">Nothing about you yet.</p>'}<p class="a-meta"><span>${plural(m.followers, 'follower')}</span>${m.link ? `<a href="${href(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link.replace(/^https?:\/\//, ''))}</a>` : ''}<a href="#maker/${esc(m.handle)}">See your public page</a></p>
+  box.innerHTML = `<div class="wrap a-ac" id="account-home"><div class="a-who">${pic(m)}<div><h2>${esc(m.name)}</h2>${m.bio ? `<p class="lead a-bio">${esc(m.bio)}</p>` : '<p class="lead">Nothing about you yet.</p>'}<p class="a-meta"><span>${plural(m.followers, 'follower')}</span>${m.link ? `<a href="${href(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link.replace(/^https?:\/\//, ''))}</a>` : ''}<a href="#maker/${esc(m.handle)}">See your public page</a></p>
 <div class="acts"><button class="btn a-sm" id="a-edit">Edit your page</button><button class="btn alt a-sm" id="a-copy">Copy your page's link</button><button class="btn alt a-sm" id="a-out">Sign out</button></div><p class="a-say" id="a-say" role="status">${esc(m.hidden ? 'Your page is hidden from other people right now. Please contact Creatorcopia.' : note)}</p></div></div>
 <div id="a-form"></div>
 <div class="a-sec"><div class="a-hd"><h3>Your work</h3><button class="btn a-sm" id="a-add">Add a work</button></div><div id="w-form"></div><p class="a-say" id="w-say" role="status"></p>${m.works.length ? `<ul class="a-wks" id="a-works">${m.works.map(w => workLi(w, 1)).join('')}</ul>` : '<p class="lead" style="margin-top:0">Nothing here yet. Add something you made, wherever it lives now.</p>'}</div>
