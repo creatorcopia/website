@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#community{background:radial-gradient(ellipse 850px 620px at 66% 120px,#16495d,transparent),var(--deep);min-height:100vh;padding:112px 0 80px}
+#community .wrap{max-width:1020px}
+.cf-title,.cf-line{display:flex;gap:12px;align-items:center}
+.cf-title{justify-content:space-between;margin-bottom:28px}
+#community h1{font:normal clamp(42px,6vw,72px)/1.1 Georgia;letter-spacing:-.05em;text-shadow:0 2px #426475,0 10px 16px #00162070}
+#cf-live{color:#98e4d1;font-size:14px}
+.cf-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:28px}
+.cf-box{padding:22px 26px;border:1px solid #38606e;border-radius:16px;background:linear-gradient(145deg,#123c4b,#0a2936);box-shadow:inset 0 1px #ffffff12,0 5px 0 #041a24,0 16px 30px #00121c40;margin-bottom:22px;overflow-wrap:anywhere}
+#cf-compose{background:linear-gradient(135deg,#1a5061,#103343);margin-bottom:12px}
+#community input,#community textarea,#community select,#community button{font:inherit;color:inherit;border:0;background:transparent;min-width:0}
+#community button,#community select{cursor:pointer}
+#community button:hover,#community button[aria-pressed=true],#community a{color:var(--glow)}
+#community button:disabled{opacity:.5}
+#community input{font-weight:600;max-width:80%;padding:6px}
+#community textarea{resize:vertical;display:block;width:100%;padding:12px 0;line-height:1.5;margin:5px 0 14px;border-bottom:1px solid #ffffff30;font-size:19px}
+#community ::placeholder{color:#c2d7df;opacity:1}
+#community select{padding:7px 10px;font-size:15px;border:1px solid #497483;border-radius:9px;background:#0c303e}
+#community .btn{font-weight:650;background:linear-gradient(#ffca9e,var(--glow));color:var(--deep);padding:9px 24px;border-radius:9px;box-shadow:0 3px #ab643d,0 7px 14px #0617216b;min-height:40px}
+#community .btn:hover{background:#ffceaa}
+#cf-count,.cf-tag,#cf-mobile,[data-do=delete]{margin-left:auto}
+#community time,#community small,.cf-about p,.cf-actions,#cf-note{font-size:14px;color:var(--soft)}
+#cf-note:empty{display:none}
+.cf-tabs{gap:24px;margin:20px 0 16px}
+#community .cf-tabs button{padding:10px 0;font-weight:600}
+.cf-tabs button[aria-pressed=true]{box-shadow:0 2px var(--glow)}
+#cf-mobile{display:none}
+.cf-avatar{display:grid;place-items:center;border-radius:50%;width:39px;height:39px;background:linear-gradient(135deg,#ffdfad,#e7915e);box-shadow:inset 1px 2px 3px #fff7,0 3px 6px #00172180;color:#102736;font-weight:700;flex:none}
+.cf-avatar[data-tone="1"]{background:linear-gradient(135deg,#9df4e1,#53b5ba)}
+.cf-avatar[data-tone="2"]{background:linear-gradient(135deg,#e0cbff,#9f9beb)}
+.cf-avatar[data-tone="3"]{background:linear-gradient(135deg,#ffd3da,#ec9383)}
+.cf-by{flex-wrap:wrap;gap:6px 10px}
+.cf-by small,.cf-tag{font-size:13px;padding:3px 8px;background:#ffffff10;border-radius:6px}
+.cf-tag{color:var(--glow)}
+.cf-text{white-space:pre-wrap;margin:14px 0;line-height:1.55}
+.cf-art{width:100%;aspect-ratio:2.6;object-fit:cover;border-radius:9px}
+.cf-actions{gap:22px}
+#community .cf-actions button{padding:7px 0;font-weight:600}
+.cf-thread{border-left:2px solid #407384;padding-left:18px;margin:12px 0 0 16px;font-size:16px}
+.cf-thread>div+div{margin-top:14px}
+.cf-thread .cf-avatar{width:30px;height:30px}
+.cf-thread .cf-text{margin:8px 0}
+#cf-reply .cf-line{justify-content:flex-end}
+#community h3{font-size:20px;margin-bottom:14px}
+#cf-filters button{display:flex;justify-content:space-between;width:100%;font-size:16px;padding:10px;border-radius:7px}
+#cf-filters button[aria-pressed=true]{background:#ffffff0d}
+.cf-about p{margin-bottom:14px;line-height:1.55}
+.cf-about a{font-size:15px}
+@media(max-width:890px){
+.cf-layout{grid-template-columns:1fr;gap:0}.cf-main{min-width:0}
+.cf-topics{display:none}#cf-mobile{display:block}
+#community{padding-top:135px}
+}
+@media(max-width:540px){
+.cf-title{display:block;margin-bottom:18px}.cf-box{padding:16px}
+.cf-tabs{gap:15px;font-size:15px}
+#community select{padding:7px}
+.cf-by{font-size:15px}.cf-tag{margin-left:0}
+#community .btn{padding-inline:16px}
+.cf-thread{margin-left:5px;padding-left:10px}
+.top nav a[href="#help"]{display:none}
+}
+
+#community select,#community input{width:auto}
+#community .btn,#cf-count,#community .cf-tabs button{flex:none;white-space:nowrap}
+#community textarea{min-height:70px;padding:6px 0}
+#community .cf-tabs select{max-width:40%}
+@media(max-width:370px){#cf-count{display:none}#cf-compose .btn{margin-left:auto}.cf-tabs{gap:10px}}
