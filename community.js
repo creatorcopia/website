@@ -24,6 +24,7 @@ function message(m){
     '<div class="cf-line cf-actions"><button data-id="'+m.id+'" data-do="'+(m.liked?'unlike':'like')+'" aria-pressed="'+!!m.liked+'">'+
     (m.liked?'♥ Liked':'♡ Like')+(m.likes?' · '+m.likes:'')+'</button>'+
     (!m.parent?'<button data-id="'+m.id+'" data-do="reply">Reply</button>':'')+
+    (m.member&&!m.mine?'<button data-id="'+m.member+'" data-do="message">Message</button>':'')+
     (m.mine?'<button data-id="'+m.id+'" data-do="delete">Delete</button>':'')+'</div>'
 }
 function render(){
@@ -72,8 +73,9 @@ async function sync(body){
         $('mobile').innerHTML=options(topics())
       }
       $('live').textContent='● Live on this laptop'
-      const current=JSON.stringify(data)
-      if(body||current!==last){last=current;render()}
+      paintInbox()
+      const current=JSON.stringify(data.messages)
+      if(current!==last){last=current;render()}
       return true
     }catch{
       $('live').textContent='Connection unavailable'
@@ -111,6 +113,7 @@ $('stream').onclick=async e=>{
   const b=e.target.closest('[data-do]')
   if(!b)return
   const action=b.dataset.do,id=Number(b.dataset.id)
+  if(action==='message')return show(id)
   if(action==='reply'||action==='cancel'){
     replyTo=action==='reply'?id:null
     render();$('answer')?.focus();return
@@ -125,6 +128,99 @@ $('filters').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.datase
 $('mobile').onchange=e=>choose(e.target.value)
 $('all').onclick=()=>{if(data){mine=false;render()}}
 $('own').onclick=()=>{if(data){mine=true;render()}}
+const dialog=$('dm'),notes=new Map()
+let person=null,reading=false,threadKey=''
+const memberLabel=m=>m.name+' #'+m.id
+function show(id){
+  if(person)notes.set(person,$('line').value)
+  person=id
+  $('line').value=notes.get(id)||''
+  $('alert').textContent=''
+  $('alias').value=$('name').value
+  threadKey=''
+  if(!dialog.open)dialog.showModal()
+  paintInbox()
+  if(!data.me)$('alias').focus()
+  else if(person)$('line').focus()
+}
+function paintInbox(){
+  const {me,direct,members}=data
+  const unread=direct.filter(d=>d.recipient===me&&!d.seen)
+  $('inbox').disabled=false
+  $('unread').hidden=!unread.length
+  $('unread').textContent=unread.length||''
+  if(!dialog.open)return
+  const other=members.find(m=>m.id===person)
+  $('join').hidden=!!me
+  $('back').hidden=!other
+  $('people').hidden=!!other||!me
+  $('chat').hidden=!other||!me
+  $('dm-title').textContent=other?memberLabel(other):'Messages'
+  if(!me)return
+  if(!other){
+    const latest=new Map(),counts=new Map()
+    for(const d of direct)latest.set(d.sender===me?d.recipient:d.sender,d)
+    for(const d of unread)counts.set(d.sender,(counts.get(d.sender)||0)+1)
+    const people=members.filter(m=>m.id!==me).sort((a,b)=>(latest.get(b.id)?.id||0)-(latest.get(a.id)?.id||0))
+    $('people').innerHTML='<small>Messaging as '+esc(memberLabel(members.find(m=>m.id===me)))+'</small>'+
+      (people.map(m=>{
+        const d=latest.get(m.id)
+        return '<button data-person="'+m.id+'">'+avatar(m.name)+'<span><b>'+esc(memberLabel(m))+'</b><small>'+
+          (d?(d.sender===me?'You · ':'')+esc(d.text):'Start a conversation')+'</small></span>'+
+          (counts.has(m.id)?'<strong>'+counts.get(m.id)+'</strong>':'')+'</button>'
+      }).join('')||'<p>No other members yet. Open the feed in a private window and join Messages with a second name.</p>')
+    return
+  }
+  const thread=direct.filter(d=>d.sender===person||d.recipient===person)
+  const log=$('log'),key=person+'-'+thread.at(-1)?.id
+  if(threadKey!==key){
+    const scroll=!threadKey||log.scrollHeight-log.scrollTop-log.clientHeight<60||thread.at(-1)?.sender===me
+    threadKey=key
+    log.innerHTML=thread.map(d=>'<div class="'+(d.sender===me?'dm-mine':'dm-theirs')+'">'+esc(d.text)+
+      '<small>'+new Date(d.created).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</small></div>').join('')||'<p>Start a conversation with '+esc(other.name)+'.</p>'
+    if(scroll)log.scrollTop=log.scrollHeight
+  }
+  const incoming=unread.filter(d=>d.sender===person).at(-1)
+  if(incoming&&!reading&&!document.hidden&&log.scrollHeight-log.scrollTop-log.clientHeight<60){
+    reading=true
+    const id=person
+    setTimeout(async()=>{await sync({action:'read',id,through:incoming.id});reading=false},0)
+  }
+}
+$('log').onscroll=()=>{if(dialog.open)paintInbox()}
+$('inbox').onclick=()=>show(null)
+$('back').onclick=()=>show(null)
+$('close').onclick=()=>dialog.close()
+dialog.onclose=()=>{if(person)notes.set(person,$('line').value);person=null}
+$('people').onclick=e=>{const row=e.target.closest('[data-person]');if(row)show(Number(row.dataset.person))}
+$('join').onsubmit=async e=>{
+  e.preventDefault()
+  const author=$('alias').value.trim()
+  if(!author)return
+  e.submitter.disabled=true
+  if(await sync({action:'join',author})){
+    $('name').value=author;identity();localStorage.setItem('cc_feed_name',author)
+    if(person)$('line').focus()
+  }else $('alert').textContent='Could not join. Please try again.'
+  e.submitter.disabled=false
+}
+$('send').onsubmit=async e=>{
+  e.preventDefault()
+  const id=person,text=$('line').value
+  if(!text.trim()||!id||e.submitter.disabled)return
+  e.submitter.disabled=true
+  const ok=await sync({action:'dm',id,text})
+  e.submitter.disabled=false
+  if(ok&&notes.get(id)===text)notes.delete(id)
+  if(person!==id)return
+  $('alert').textContent=ok?'':'Could not send. Please try again.'
+  if(ok&&$('line').value===text)$('line').value=''
+  $('line').focus()
+}
+$('line').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('send').requestSubmit($('send').querySelector('button'))}
+}
+addEventListener('hashchange',()=>{if(!active())dialog.close()})
 function poll(){if(active()&&!document.hidden)sync()}
 addEventListener('hashchange',poll)
 document.addEventListener('visibilitychange',poll)

@@ -159,7 +159,18 @@ h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:22px}a{color:inherit}img{displa
 <!-- ============ LIBRARY ============ -->
 <section data-view="community" id="community" hidden>
 <div class="wrap">
-<div class="cf-title"><h1>Community</h1><span id="cf-live">Connecting…</span></div>
+<div class="cf-title"><h1>Community</h1><div class="cf-line cf-tools"><span id="cf-live">Connecting…</span>
+<button id="cf-inbox" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg> Messages <b id="cf-unread" hidden></b></button></div></div>
+<dialog id="cf-dm" aria-labelledby="cf-dm-title">
+<div class="cf-line dm-head"><button id="cf-back" hidden aria-label="Back to members">←</button><h3 id="cf-dm-title">Messages</h3><button id="cf-close" aria-label="Close messages">×</button></div>
+<form id="cf-join"><label>Choose a local display name<input id="cf-alias" required maxlength="32" placeholder="Your name"></label><button class="btn">Join messages</button></form>
+<div id="cf-people"></div>
+<div id="cf-chat" hidden>
+<div id="cf-log" role="log" aria-label="Conversation"></div>
+<form id="cf-send" class="cf-line"><textarea required maxlength="1000" id="cf-line" rows="2" placeholder="Write a message…" aria-label="Direct message"></textarea><button class="btn">Send</button></form></div>
+<p id="cf-alert" role="status"></p>
+<small>Local browser profiles only. Names are unverified. Messages are stored on this laptop without end-to-end encryption.</small>
+</dialog>
 <div class="cf-layout"><div class="cf-main">
 <form id="cf-compose" class="cf-box">
 <div class="cf-line"><span class="cf-avatar" id="cf-me">Y</span><input aria-label="Display name" placeholder="Your display name" id="cf-name" required maxlength="32" autocomplete="off"></div>
