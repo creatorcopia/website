@@ -13,7 +13,7 @@ const mem = {}, kept = (store, k, v) => { try { const s = window[store]; if (v =
 let token = kept('localStorage', KEY), me = null, note = '';
 
 /* ---- talking to the server ---- */
-const setToken = t => { token = t; kept('localStorage', KEY, t); if (!t) me = null; };
+const setToken = t => { token = t; kept('localStorage', KEY, t); if (!t) { me = null; dispatchEvent(new Event('cc-signed-out')); } };
 const api = async (method, path, data) => {
   const raw = data instanceof Blob, h = {};
   if (token) h.Authorization = 'Bearer ' + token;
@@ -48,7 +48,7 @@ const finish = async () => {
   let f = null; try { f = JSON.parse(kept('sessionStorage', FLOW)); } catch {}
   kept('sessionStorage', FLOW, null);
   /* the one-time code never stays in the address bar or the history */
-  history.replaceState({}, '', '/' + (f && /^#(creator|maker\/[a-z0-9-]+)$/.test(f.back) ? f.back : '#creator'));
+  history.replaceState({}, '', '/' + (f && /^#(creator|community(?:\/inbox(?:\/[0-9]+)?)?|maker\/[a-z0-9-]+)$/.test(f.back) ? f.back : '#creator'));
   dispatchEvent(new HashChangeEvent('hashchange'));
   if (err) { note = err === 'access_denied' ? 'You chose not to sign in.' : "Sign-in didn't finish. Please try again."; return; }
   if (!f || f.state !== st) { note = 'That sign-in began in a different browser. Please start again here.'; return; }
@@ -101,10 +101,10 @@ const draw = () => {
   }
   const m = me;
   box.innerHTML = `<div class="wrap a-ac" id="account-home"><div class="a-who">${pic(m)}<div><h2>${esc(m.name)}</h2>${m.bio ? `<p class="lead a-bio">${esc(m.bio)}</p>` : '<p class="lead">Nothing about you yet.</p>'}<p class="a-meta"><span>${plural(m.followers, 'follower')}</span>${m.link ? `<a href="${href(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link.replace(/^https?:\/\//, ''))}</a>` : ''}<a href="#maker/${esc(m.handle)}">See your public page</a></p>
-<div class="acts"><button class="btn a-sm" id="a-edit">Edit your page</button><button class="btn alt a-sm" id="a-copy">Copy your page's link</button><button class="btn alt a-sm" id="a-out">Sign out</button></div><p class="a-say" id="a-say" role="status">${esc(m.hidden ? 'Your page is hidden from other people right now. Please contact Creatorcopia.' : note)}</p></div></div>
+<div class="acts"><button class="btn a-sm" id="a-edit">Edit your page</button><a class="btn alt a-sm" href="#community/inbox">Messages</a><button class="btn alt a-sm" id="a-copy">Copy your page's link</button><button class="btn alt a-sm" id="a-out">Sign out</button></div><p class="a-say" id="a-say" role="status">${esc(m.hidden ? 'Your page is hidden from other people right now. Please contact Creatorcopia.' : note)}</p></div></div>
 <div id="a-form"></div>
 <div class="a-sec"><div class="a-hd"><h3>Your work</h3><button class="btn a-sm" id="a-add">Add a work</button></div><div id="w-form"></div><p class="a-say" id="w-say" role="status"></p>${m.works.length ? `<ul class="a-wks" id="a-works">${m.works.map(w => workLi(w, 1)).join('')}</ul>` : '<p class="lead" style="margin-top:0">Nothing here yet. Add something you made, wherever it lives now.</p>'}</div>
-<div class="a-sec"><h3>Take everything with you</h3><p class="lead">Your profile, your work list and your followers, in files other tools can read. Nobody has to approve it.</p><div class="acts" style="margin-top:22px"><button class="btn alt a-sm" id="a-exp">Download my things</button><button class="btn alt a-sm" id="a-del">Delete my account</button></div><div id="d-form"></div><p class="a-say" id="x-say" role="status"></p></div></div>`;
+<div class="a-sec"><h3>Take everything with you</h3><p class="lead">Download your profile, works, followers, community posts and messages you sent.</p><div class="acts" style="margin-top:22px"><button class="btn alt a-sm" id="a-exp">Download my things</button><button class="btn alt a-sm" id="a-del">Delete my account</button></div><div id="d-form"></div><p class="a-say" id="x-say" role="status"></p></div></div>`;
   note = '';
   const say = $('a-say');
   $('a-edit').onclick = editMe;
@@ -124,7 +124,7 @@ const draw = () => {
     $('x-say').textContent = 'Two files are in your downloads. Followers show an email only if they chose to share it with you.';
   });
   $('a-del').onclick = () => {
-    $('d-form').innerHTML = `<form class="a-fm"><p>This removes your page, your work list and your followers for good. Your VeriLink login is separate and stays.</p><label>Type <b>${esc(m.handle)}</b> to confirm<input name="c" autocomplete="off" autocapitalize="none"></label><div class="acts"><button class="btn a-sm">Delete my account</button><button type="button" class="btn alt a-sm" data-no>Keep it</button></div></form>`;
+    $('d-form').innerHTML = `<form class="a-fm"><p>This permanently removes your page, works, followers, community threads and direct conversations for both participants. Your VeriLink login is separate and stays.</p><label>Type <b>${esc(m.handle)}</b> to confirm<input name="c" autocomplete="off" autocapitalize="none"></label><div class="acts"><button class="btn a-sm">Delete my account</button><button type="button" class="btn alt a-sm" data-no>Keep it</button></div></form>`;
     const f = $('d-form').firstChild; f.c.focus(); f.querySelector('[data-no]').onclick = () => $('d-form').innerHTML = '';
     f.onsubmit = e => { e.preventDefault(); busy(f.querySelector('.btn'), 'Deleting', $('x-say'), async () => { await api('DELETE', '/v1/me', { confirm: f.c.value.trim() }); setToken(null); note = 'Your account and page are deleted.'; draw(); scrollTo(0, 0); }); };
   };
@@ -167,7 +167,7 @@ const maker = async h => {
   let p; try { p = await api('GET', '/v1/people/' + encodeURIComponent(h)); } catch (e) { if (t === turn) mk.innerHTML = `<div class="wrap a-ac"><h2>${e.status === 404 ? 'No page here' : "This page didn't load"}</h2><p class="lead">${esc(e.message)}</p></div>`; return; }
   if (t !== turn) return;
   mk.innerHTML = `<div class="wrap a-ac"><div class="a-who">${pic(p)}<div><h2>${esc(p.name)}</h2>${p.bio ? `<p class="lead a-bio">${esc(p.bio)}</p>` : ''}<p class="a-meta"><span>${plural(p.followers, 'follower')}</span>${p.link ? `<a href="${href(p.link)}" target="_blank" rel="noopener noreferrer nofollow">${esc(p.link.replace(/^https?:\/\//, ''))}</a>` : ''}<a href="https://github.com/creatorcopia/website/issues/new?title=${encodeURIComponent('Report a page: ' + p.handle)}" target="_blank" rel="noopener">Report this page</a></p>
-<div class="acts">${p.mine ? '<a class="btn a-sm" href="#creator">Edit your page</a>' : `<button class="btn a-sm" id="m-f">${p.following ? 'Stop following' : token ? 'Follow' : 'Sign in to follow'}</button>`}${p.can_hide ? `<button class="btn alt a-sm" id="m-h">${p.hidden ? 'Put this page back' : 'Take this page down'}</button>` : ''}</div>${!p.mine && token ? `<label class="a-ck" style="margin-top:18px;max-width:56ch"><input type="checkbox" id="m-s"${p.sharing ? ' checked' : ''}><span>Share my email with ${esc(p.name)}, so they can still reach me if either of us leaves.</span></label>` : ''}<p class="a-say" id="m-say" role="status">${p.hidden ? 'This page is hidden from other people.' : ''}</p></div></div>
+<div class="acts">${p.mine ? '<a class="btn a-sm" href="#creator">Edit your page</a>' : `<button class="btn a-sm" id="m-f">${p.following ? 'Stop following' : token ? 'Follow' : 'Sign in to follow'}</button>`}<a class="btn alt a-sm" href="#community/inbox${p.mine ? '' : '/'+p.member_id}">${p.mine ? 'Messages' : 'Send message'}</a>${p.can_hide ? `<button class="btn alt a-sm" id="m-h">${p.hidden ? 'Put this page back' : 'Take this page down'}</button>` : ''}</div>${!p.mine && token ? `<label class="a-ck" style="margin-top:18px;max-width:56ch"><input type="checkbox" id="m-s"${p.sharing ? ' checked' : ''}><span>Share my email with ${esc(p.name)}, so they can still reach me if either of us leaves.</span></label>` : ''}<p class="a-say" id="m-say" role="status">${p.hidden ? 'This page is hidden from other people.' : ''}</p></div></div>
 <div class="a-sec"><h3>Work</h3>${p.works.length ? `<ul class="a-wks">${p.works.map(w => workLi(w)).join('')}</ul>` : '<p class="lead">Nothing here yet.</p>'}</div></div>`;
   const say = $('m-say'), again = async () => { await maker(h); };
   if ($('m-f')) $('m-f').onclick = e => busy(e.target, token ? 'Saving' : 'Opening VeriLink', say, async () => { if (!token) return start('#maker/' + p.handle); p.following ? await api('DELETE', `/v1/people/${p.handle}/follow`) : await api('PUT', `/v1/people/${p.handle}/follow`, { share_email: $('m-s').checked }); await again(); });
@@ -183,5 +183,6 @@ const page = async () => {
   if (location.hash === '#creator') draw();
 };
 if (!API) return;
-finish().then(() => { addEventListener('hashchange', page); page(); });
+addEventListener('storage', e=>{if(e.key===KEY||e.key===null)location.reload()});
+finish().then(() => { window.initCommunity?.({api,start,signed:()=>!!token}); addEventListener('hashchange', page); page(); });
 })();
