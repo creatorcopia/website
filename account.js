@@ -48,7 +48,7 @@ const finish = async () => {
   let f = null; try { f = JSON.parse(kept('sessionStorage', FLOW)); } catch {}
   kept('sessionStorage', FLOW, null);
   /* the one-time code never stays in the address bar or the history */
-  history.replaceState({}, '', '/' + (f && /^#(creator|community(?:\/inbox(?:\/[0-9]+)?)?|maker\/[a-z0-9-]+)$/.test(f.back) ? f.back : '#creator'));
+  history.replaceState({}, '', '/' + (f && /^#(creator|forum(?:\/[0-9]+)?(?:\?[^#]*)?|community(?:\/inbox(?:\/[0-9]+)?)?|maker\/[a-z0-9-]+)$/.test(f.back) ? f.back : '#creator'));
   dispatchEvent(new HashChangeEvent('hashchange'));
   if (err) { note = err === 'access_denied' ? 'You chose not to sign in.' : "Sign-in didn't finish. Please try again."; return; }
   if (!f || f.state !== st) { note = 'That sign-in began in a different browser. Please start again here.'; return; }
@@ -104,7 +104,7 @@ const draw = () => {
 <div class="acts"><button class="btn a-sm" id="a-edit">Edit your page</button><a class="btn alt a-sm" href="#community/inbox">Messages</a><button class="btn alt a-sm" id="a-copy">Copy your page's link</button><button class="btn alt a-sm" id="a-out">Sign out</button></div><p class="a-say" id="a-say" role="status">${esc(m.hidden ? 'Your page is hidden from other people right now. Please contact Creatorcopia.' : note)}</p></div></div>
 <div id="a-form"></div>
 <div class="a-sec"><div class="a-hd"><h3>Your work</h3><button class="btn a-sm" id="a-add">Add a work</button></div><div id="w-form"></div><p class="a-say" id="w-say" role="status"></p>${m.works.length ? `<ul class="a-wks" id="a-works">${m.works.map(w => workLi(w, 1)).join('')}</ul>` : '<p class="lead" style="margin-top:0">Nothing here yet. Add something you made, wherever it lives now.</p>'}</div>
-<div class="a-sec"><h3>Take everything with you</h3><p class="lead">Download your profile, works, followers, community posts and messages you sent.</p><div class="acts" style="margin-top:22px"><button class="btn alt a-sm" id="a-exp">Download my things</button><button class="btn alt a-sm" id="a-del">Delete my account</button></div><div id="d-form"></div><p class="a-say" id="x-say" role="status"></p></div></div>`;
+<div class="a-sec"><h3>Take everything with you</h3><p class="lead">Download your profile, works, followers, forum posts, community posts and messages you sent.</p><div class="acts" style="margin-top:22px"><button class="btn alt a-sm" id="a-exp">Download my things</button><button class="btn alt a-sm" id="a-del">Delete my account</button></div><div id="d-form"></div><p class="a-say" id="x-say" role="status"></p></div></div>`;
   note = '';
   const say = $('a-say');
   $('a-edit').onclick = editMe;
@@ -124,7 +124,7 @@ const draw = () => {
     $('x-say').textContent = 'Two files are in your downloads. Followers show an email only if they chose to share it with you.';
   });
   $('a-del').onclick = () => {
-    $('d-form').innerHTML = `<form class="a-fm"><p>This permanently removes your page, works, followers, community threads and direct conversations for both participants. Your VeriLink login is separate and stays.</p><label>Type <b>${esc(m.handle)}</b> to confirm<input name="c" autocomplete="off" autocapitalize="none"></label><div class="acts"><button class="btn a-sm">Delete my account</button><button type="button" class="btn alt a-sm" data-no>Keep it</button></div></form>`;
+    $('d-form').innerHTML = `<form class="a-fm"><p>This permanently removes your page, works, followers, community and forum threads and direct conversations for both participants. Your VeriLink login is separate and stays.</p><label>Type <b>${esc(m.handle)}</b> to confirm<input name="c" autocomplete="off" autocapitalize="none"></label><div class="acts"><button class="btn a-sm">Delete my account</button><button type="button" class="btn alt a-sm" data-no>Keep it</button></div></form>`;
     const f = $('d-form').firstChild; f.c.focus(); f.querySelector('[data-no]').onclick = () => $('d-form').innerHTML = '';
     f.onsubmit = e => { e.preventDefault(); busy(f.querySelector('.btn'), 'Deleting', $('x-say'), async () => { await api('DELETE', '/v1/me', { confirm: f.c.value.trim() }); setToken(null); note = 'Your account and page are deleted.'; draw(); scrollTo(0, 0); }); };
   };
@@ -184,5 +184,5 @@ const page = async () => {
 };
 if (!API) return;
 addEventListener('storage', e=>{if(e.key===KEY||e.key===null)location.reload()});
-finish().then(() => { window.initCommunity?.({api,start,signed:()=>!!token}); addEventListener('hashchange', page); page(); });
+finish().then(() => { window.initForum?.({api,start}); window.initCommunity?.({api,start,signed:()=>!!token}); addEventListener('hashchange', page); page(); });
 })();
